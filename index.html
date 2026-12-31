@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>حسابات الكوخ | الكوخ للأزياء</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <meta name="theme-color" content="#0f172a" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background-color: #020617; color: #f1f5f9; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    input, select, textarea { font-size: 16px !important; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .print-card { border: 1px solid #ccc !important; background: #fff !important; color: #000 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen pb-24">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur border-b border-slate-800 px-4 py-3 no-print">
+    <div class="max-w-2xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img src="logo.png" alt="الكوخ" class="w-9 h-9 rounded-xl object-contain bg-slate-950 border border-amber-500/30 p-0.5" onerror="this.style.display='none'">
+        <div>
+          <h1 class="text-base font-extrabold text-amber-400 leading-tight">حسابات الكوخ</h1>
+          <p class="text-[11px] text-slate-400">إدارة الواردات والمصاريف والجرد</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="headerRateBadge" class="hidden text-[11px] px-2 py-1 rounded-lg bg-slate-800 text-amber-300 border border-slate-700"></span>
+        <button onclick="switchTab('settings')" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs">⚙️</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Tabs Navigation -->
+  <nav class="sticky top-[61px] z-20 bg-slate-950/95 backdrop-blur border-b border-slate-800/80 px-2 py-2 no-print">
+    <div class="max-w-2xl mx-auto flex gap-1.5 overflow-x-auto no-scrollbar">
+      <button data-tab="income" onclick="switchTab('income')" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white">الوارد</button>
+      <button data-tab="miswak" onclick="switchTab('miswak')" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800">المسواك</button>
+      <button data-tab="expenses" onclick="switchTab('expenses')" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800">المصاريف</button>
+      <button data-tab="debts" onclick="switchTab('debts')" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800">الديون</button>
+      <button data-tab="inventory" onclick="switchTab('inventory')" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800">الجرد</button>
+      <button data-tab="records" onclick="switchTab('records')" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800">السجلات</button>
+      <button data-tab="settings" onclick="switchTab('settings')" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800">الإعدادات</button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="max-w-2xl mx-auto p-4 space-y-4">
+
+    <!-- 1. الوارد -->
+    <section id="tab-income" class="tab-panel space-y-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <h2 class="text-lg font-extrabold text-emerald-400">تسجيل الوارد</h2>
+        <form id="incomeForm" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">المبلغ (دينار عراقي)</label>
+              <input id="incAmountIQD" type="text" inputmode="decimal" placeholder="مثال: 250,000" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-white font-bold focus:border-emerald-500 outline-none" required>
+            </div>
+            <div id="incUsdWrap" class="hidden">
+              <label class="block text-xs text-slate-400 mb-1">المبلغ (دولار $)</label>
+              <input id="incAmountUSD" type="text" inputmode="decimal" placeholder="مثال: 100" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-amber-300 font-bold focus:border-amber-500 outline-none">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">التاريخ</label>
+            <input id="incDate" type="date" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-white outline-none" required>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">ملاحظات (اختياري)</label>
+            <textarea id="incNotes" rows="2" placeholder="تفاصيل إضافية..." class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">إرفاق صورة (تُرسل للتليجرام)</label>
+            <input id="incPhoto" type="file" accept="image/*" class="w-full text-xs text-slate-300 file:ml-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-slate-800 file:text-emerald-300">
+          </div>
+          <button type="submit" id="incSubmitBtn" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold">حفظ وإرسال إلى التليجرام</button>
+        </form>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+        <h3 class="text-sm font-bold text-slate-300 mb-3">سجل الواردات</h3>
+        <div id="incomeList" class="space-y-2 text-sm"></div>
+      </div>
+    </section>
+
+    <!-- 2. المسواك -->
+    <section id="tab-miswak" class="tab-panel hidden space-y-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <h2 class="text-lg font-extrabold text-amber-400">تسجيل المسواك</h2>
+        <form id="miswakForm" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">المبلغ (دينار عراقي)</label>
+              <input id="misAmountIQD" type="text" inputmode="decimal" placeholder="مثال: 50,000" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-white font-bold focus:border-amber-500 outline-none" required>
+            </div>
+            <div id="misUsdWrap" class="hidden">
+              <label class="block text-xs text-slate-400 mb-1">المبلغ (دولار $)</label>
+              <input id="misAmountUSD" type="text" inputmode="decimal" placeholder="مثال: 30" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-amber-300 font-bold outline-none">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">التاريخ</label>
+            <input id="misDate" type="date" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-white outline-none" required>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">ملاحظات</label>
+            <textarea id="misNotes" rows="2" placeholder="شنو تم شراؤه..." class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">إرفاق صورة فاتورة (تُرسل للتليجرام)</label>
+            <input id="misPhoto" type="file" accept="image/*" class="w-full text-xs text-slate-300 file:ml-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-slate-800 file:text-amber-300">
+          </div>
+          <button type="submit" id="misSubmitBtn" class="w-full py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-extrabold">حفظ وإرسال إلى التليجرام</button>
+        </form>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+        <h3 class="text-sm font-bold text-slate-300 mb-3">سجل المسواك</h3>
+        <div id="miswakList" class="space-y-2 text-sm"></div>
+      </div>
+    </section>
+
+    <!-- 3. المصاريف -->
+    <section id="tab-expenses" class="tab-panel hidden space-y-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-2">
+        <h2 class="text-base font-extrabold text-sky-400">الإيجار الشهري (يُقسم يومياً للجرد)</h2>
+        <div class="flex gap-2">
+          <input id="monthlyRentInput" type="text" inputmode="decimal" placeholder="مبلغ الإيجار الشهري" class="flex-1 rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white font-bold outline-none">
+          <button onclick="saveMonthlyRent()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">حفظ</button>
+        </div>
+        <p id="dailyRentHint" class="text-xs text-slate-400">الحصة اليومية: 0 د.ع</p>
+      </div>
+
+      <!-- التأجير / المؤجرين -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <h3 class="text-sm font-extrabold text-indigo-400">التأجير (المؤجرين)</h3>
+        <form id="landlordForm" class="space-y-2">
+          <input id="llName" type="text" placeholder="اسم المؤجر" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="llAmount" type="text" inputmode="decimal" placeholder="مبلغ الإيجار" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
+            <input id="llDate" type="date" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
+          </div>
+          <input id="llPhoto" type="file" accept="image/*" class="w-full text-xs text-slate-400">
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">إضافة مؤجر</button>
+        </form>
+        <div id="landlordList" class="space-y-2 text-xs"></div>
+      </div>
+
+      <!-- الكاز -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <h3 class="text-sm font-extrabold text-orange-400">الكاز (المولدة)</h3>
+        <form id="dieselForm" class="space-y-2">
+          <div class="grid grid-cols-2 gap-2">
+            <input id="dieselAmount" type="text" inputmode="decimal" placeholder="المبلغ (د.ع)" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
+            <input id="dieselDate" type="date" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
+          </div>
+          <input id="dieselNotes" type="text" placeholder="ملاحظات (كمية اللترات مثلاً)" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none">
+          <input id="dieselPhoto" type="file" accept="image/*" class="w-full text-xs text-slate-400">
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-orange-600 text-white text-xs font-bold">إضافة كاز</button>
+        </form>
+        <div id="dieselList" class="space-y-2 text-xs"></div>
+      </div>
+
+      <!-- الوطنية -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <h3 class="text-sm font-extrabold text-cyan-400">مصاريف الوطنية</h3>
+        <form id="nationalForm" class="space-y-2">
+          <div class="grid grid-cols-2 gap-2">
+            <input id="natAmount" type="text" inputmode="decimal" placeholder="المبلغ (د.ع)" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
+            <input id="natDate" type="date" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
+          </div>
+          <input id="natNotes" type="text" placeholder="ملاحظات" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none">
+          <input id="natPhoto" type="file" accept="image/*" class="w-full text-xs text-slate-400">
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-cyan-600 text-white text-xs font-bold">إضافة وطنية</button>
+        </form>
+        <div id="nationalList" class="space-y-2 text-xs"></div>
+      </div>
+
+      <!-- رواتب الموظفين -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <h3 class="text-sm font-extrabold text-rose-400">رواتب الموظفين</h3>
+        <form id="salaryForm" class="space-y-2">
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="selectSalaryPeriod('من يوم 1 إلى 15')" data-sal-p="من يوم 1 إلى 15" class="sal-p-btn py-2 rounded-xl text-xs font-bold bg-rose-600 text-white">من يوم 1 إلى 15</button>
+            <button type="button" onclick="selectSalaryPeriod('من يوم 15 إلى 1')" data-sal-p="من يوم 15 إلى 1" class="sal-p-btn py-2 rounded-xl text-xs font-bold bg-slate-950 border border-slate-700 text-slate-300">من يوم 15 إلى 1</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="salAmount" type="text" inputmode="decimal" placeholder="المبلغ (د.ع)" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
+            <input id="salDate" type="date" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
+          </div>
+          <input id="salNotes" type="text" placeholder="ملاحظات (اختياري)" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none">
+          <input id="salPhoto" type="file" accept="image/*" class="w-full text-xs text-slate-400">
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold">إضافة رواتب</button>
+        </form>
+        <div id="salaryList" class="space-y-2 text-xs"></div>
+      </div>
+
+      <!-- المصاريف الإضافية -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <h3 class="text-sm font-extrabold text-purple-400">المصاريف الإضافية</h3>
+        <form id="extraForm" class="space-y-2">
+          <div class="grid grid-cols-2 gap-2">
+            <input id="extraAmount" type="text" inputmode="decimal" placeholder="المبلغ (د.ع)" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
+            <input id="extraDate" type="date" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
+          </div>
+          <input id="extraNotes" type="text" placeholder="تفاصيل المصروف" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none">
+          <input id="extraPhoto" type="file" accept="image/*" class="w-full text-xs text-slate-400">
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-purple-600 text-white text-xs font-bold">إضافة مصروف إضافي</button>
+        </form>
+        <div id="extraList" class="space-y-2 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- 4. الديون -->
+    <section id="tab-debts" class="tab-panel hidden space-y-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <h2 class="text-lg font-extrabold text-red-400">دين على المجمع</h2>
+        <form id="debtForm" class="space-y-2.5">
+          <input id="debtName" type="text" placeholder="اسم الشخص / الجهة" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-white outline-none" required>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="debtAmount" type="text" inputmode="decimal" placeholder="المبلغ (د.ع)" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-white font-bold outline-none" required>
+            <input id="debtDue" type="date" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-white outline-none" required>
+          </div>
+          <textarea id="debtNotes" rows="2" placeholder="ملاحظات" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none"></textarea>
+          <input id="debtPhoto" type="file" accept="image/*" class="w-full text-xs text-slate-400">
+          <button type="submit" class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-extrabold">إضافة دين</button>
+        </form>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+        <h3 class="text-sm font-bold text-slate-300 mb-3">قائمة الديون (مرتبة حسب الأولوية)</h3>
+        <div id="debtsList" class="space-y-2 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- 5. الجرد -->
+    <section id="tab-inventory" class="tab-panel hidden space-y-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3 no-print">
+        <h2 class="text-lg font-extrabold text-amber-400">الجرد المحاسبي</h2>
+
+        <!-- السنوات (مطوية) -->
+        <details class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+          <summary class="cursor-pointer font-bold text-xs text-slate-200 flex justify-between">
+            <span>السنوات (2026 إلى 2036)</span>
+            <span id="yearsSummary" class="text-amber-400">الكل</span>
+          </summary>
+          <div class="mt-3 space-y-2">
+            <div class="flex gap-2">
+              <button type="button" onclick="toggleAllFilter('years', true)" class="px-2 py-1 text-[11px] rounded bg-slate-800 text-emerald-300">تحديد الكل</button>
+              <button type="button" onclick="toggleAllFilter('years', false)" class="px-2 py-1 text-[11px] rounded bg-slate-800 text-rose-300">إلغاء</button>
+            </div>
+            <div id="yearsGrid" class="grid grid-cols-4 gap-1.5"></div>
+          </div>
+        </details>
+
+        <!-- الأشهر (مطوية) -->
+        <details class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+          <summary class="cursor-pointer font-bold text-xs text-slate-200 flex justify-between">
+            <span>الأشهر (1 إلى 12)</span>
+            <span id="monthsSummary" class="text-amber-400">الكل</span>
+          </summary>
+          <div class="mt-3 space-y-2">
+            <div class="flex gap-2">
+              <button type="button" onclick="toggleAllFilter('months', true)" class="px-2 py-1 text-[11px] rounded bg-slate-800 text-emerald-300">تحديد الكل</button>
+              <button type="button" onclick="toggleAllFilter('months', false)" class="px-2 py-1 text-[11px] rounded bg-slate-800 text-rose-300">إلغاء</button>
+            </div>
+            <div id="monthsGrid" class="grid grid-cols-3 gap-1.5"></div>
+          </div>
+        </details>
+
+        <!-- الأيام (مطوية) -->
+        <details class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+          <summary class="cursor-pointer font-bold text-xs text-slate-200 flex justify-between">
+            <span>الأيام (1 إلى 30)</span>
+            <span id="daysSummary" class="text-amber-400">الكل</span>
+          </summary>
+          <div class="mt-3 space-y-2">
+            <div class="flex gap-2">
+              <button type="button" onclick="toggleAllFilter('days', true)" class="px-2 py-1 text-[11px] rounded bg-slate-800 text-emerald-300">تحديد الكل</button>
+              <button type="button" onclick="toggleAllFilter('days', false)" class="px-2 py-1 text-[11px] rounded bg-slate-800 text-rose-300">إلغاء</button>
+            </div>
+            <div id="daysGrid" class="grid grid-cols-6 gap-1.5"></div>
+          </div>
+        </details>
+
+        <button onclick="renderInventory()" class="w-full py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-extrabold">عرض الجرد</button>
+      </div>
+
+      <div id="inventoryReport" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-4 print-card">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-extrabold text-white">كشف الحساب وقائمة الدخل</h3>
+            <p id="invPeriodLabel" class="text-[11px] text-slate-400">كل الفترات</p>
+          </div>
+          <span id="invStatusBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-800 text-slate-300">—</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+            <p class="text-[10px] text-slate-400">إجمالي الوارد</p>
+            <p id="kpiIncome" class="text-sm font-extrabold text-emerald-400 mt-1">0</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+            <p class="text-[10px] text-slate-400">إجمالي المصاريف</p>
+            <p id="kpiExpenses" class="text-sm font-extrabold text-rose-400 mt-1">0</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+            <p class="text-[10px] text-slate-400">الصافي</p>
+            <p id="kpiNet" class="text-sm font-extrabold text-amber-400 mt-1">0</p>
+          </div>
+        </div>
+        <table class="w-full text-xs border-collapse">
+          <thead>
+            <tr class="border-b border-slate-700 text-slate-400">
+              <th class="text-right py-2">البند</th>
+              <th class="text-left py-2">المبلغ (د.ع)</th>
+              <th class="text-left py-2">النسبة</th>
+            </tr>
+          </thead>
+          <tbody id="invTableBody" class="divide-y divide-slate-800/80"></tbody>
+        </table>
+        <div class="p-3 rounded-xl bg-slate-950 border border-red-900/40 flex justify-between items-center text-xs">
+          <span class="text-red-300 font-bold">الديون المستحقة غير المسددة:</span>
+          <span id="invPendingDebts" class="font-extrabold text-red-400">0 د.ع</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2 no-print">
+          <button onclick="window.print()" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">تصدير PDF</button>
+          <button onclick="sendInventoryToTelegram()" class="py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">إرسال للتليجرام</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. السجلات -->
+    <section id="tab-records" class="tab-panel hidden space-y-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-extrabold text-white">كل السجلات</h2>
+          <div class="flex gap-1.5">
+            <button onclick="window.print()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-[11px] font-bold">PDF</button>
+            <button onclick="sendFullReportToTelegram()" class="px-2.5 py-1.5 rounded-lg bg-sky-600 text-[11px] font-bold text-white">تليجرام</button>
+          </div>
+        </div>
+        <div id="allRecordsList" class="space-y-2 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- 7. الإعدادات -->
+    <section id="tab-settings" class="tab-panel hidden space-y-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <h2 class="text-base font-extrabold text-amber-400">إعدادات العملة والأرقام</h2>
+        <label class="flex items-center justify-between text-sm">
+          <span>تفعيل العملة المزدوجة (دولار + دينار)</span>
+          <input id="dualCurrencyToggle" type="checkbox" onchange="saveSettings()" class="w-5 h-5 accent-amber-500">
+        </label>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">سعر الصرف اليوم (لكل 100$ بالدينار)</label>
+          <input id="exchangeRateInput" type="text" inputmode="decimal" placeholder="168,000" onchange="saveSettings()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white font-bold">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">لغة الأرقام</label>
+          <select id="numeralStyleSelect" onchange="saveSettings()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white">
+            <option value="en">إنكليزي (1,234)</option>
+            <option value="ar">عربي (١,٢٣٤)</option>
+            <option value="auto">تلقائي حسب الكيبورد</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <h2 class="text-base font-extrabold text-sky-400">التقارير والنسخ الاحتياطي</h2>
+        <button onclick="sendFullReportToTelegram()" class="w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm">إرسال تقرير شامل للتليجرام</button>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="downloadBackupJSON()" class="py-2.5 rounded-xl bg-slate-800 text-emerald-300 text-xs font-bold">تحميل نسخة احتياطية</button>
+          <label class="py-2.5 rounded-xl bg-slate-800 text-amber-300 text-xs font-bold text-center cursor-pointer">
+            استعادة نسخة
+            <input type="file" accept=".json" onchange="restoreBackupJSON(event)" class="hidden">
+          </label>
+        </div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <h2 class="text-base font-extrabold text-rose-400">الحماية وكلمة المرور (PIN: 668762 للتعديل)</h2>
+        <button onclick="configurePassword()" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">إضافة / تغيير / إيقاف كلمة المرور</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-600 text-white text-xs font-bold shadow-xl"></div>
+
+  <script>
+    // =========================================================================
+    // إعدادات التليجرام (عدّل التوكن ومعرفات الأشخاص هنا قبل الرفع على Netlify)
+    // =========================================================================
+    const TELEGRAM_CONFIG = {
+      botToken: '9182151362:AAFsP0NUfZGWW1xnTMXCNNtTZxFS7LMxyVE', // ضع توكن البوت هنا من BotFather
+      recipients: [
+           '313000268',
+           '5039898198',
+           '717646614'
+      ]
+    };
+
+    // رمز PIN الرئيسي لتعديل أو إلغاء كلمة المرور
+    const MASTER_PIN = '668762';
+
+    const STORAGE_KEY = 'alkoukh_finance_data_v1';
+    const defaultData = {
+      income: [],
+      miswak: [],
+      landlords: [],
+      diesel: [],
+      national: [],
+      salaries: [],
+      extra: [],
+      debts: [],
+      monthlyRent: 0,
+      settings: {
+        dualCurrency: false,
+        exchangeRate: 168000,
+        numeralStyle: 'en',
+        passwordHash: '',
+        lockedTabs: []
+      }
+    };
+
+    let db = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || structuredClone(defaultData);
+    let selectedSalaryPeriod = 'من يوم 1 إلى 15';
+    let filterState = {
+      years: new Set(),
+      months: new Set(),
+      days: new Set()
+    };
+
+    function saveDB() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function parseNum(str) {
+      if (!str) return 0;
+      const converted = String(str).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/,/g, '').trim();
+      return parseFloat(converted) || 0;
+    }
+
+    function fmtIQD(n) {
+      const val = Math.round(Number(n) || 0).toLocaleString('en-US');
+      if (db.settings.numeralStyle === 'ar') {
+        return val.replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+      }
+      return val;
+    }
+
+    function todayISO() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function bindCommaFormat(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', () => {
+        const raw = el.value.replace(/[^\d٠-٩.]/g, '');
+        if (!raw) return;
+        const n = parseNum(raw);
+        if (!isNaN(n)) el.value = Math.round(n).toLocaleString('en-US');
+      });
+    }
+
+    // Telegram API
+    async function sendTelegram(text, fileInputId = null) {
+      if (!TELEGRAM_CONFIG.botToken || !TELEGRAM_CONFIG.recipients.length) return;
+      const fileEl = fileInputId ? document.getElementById(fileInputId) : null;
+      const file = fileEl && fileEl.files && fileEl.files[0];
+
+      for (const chatId of TELEGRAM_CONFIG.recipients) {
+        try {
+          if (file) {
+            const fd = new FormData();
+            fd.append('chat_id', chatId);
+            fd.append('photo', file);
+            fd.append('caption', text);
+            await fetch(`https://api.telegram.org/bot${TELEGRAM_CONFIG.botToken}/sendPhoto`, { method: 'POST', body: fd });
+          } else {
+            await fetch(`https://api.telegram.org/bot${TELEGRAM_CONFIG.botToken}/sendMessage`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ chat_id: chatId, text })
+            });
+          }
+        } catch (e) { console.error(e); }
+      }
+    }
+
+    // Navigation
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tab}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const active = b.dataset.tab === tab;
+        b.className = active
+          ? 'tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-600 text-white'
+          : 'tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800';
+      });
+
+      if (tab === 'inventory') renderInventory();
+      if (tab === 'records') renderAllRecords();
+    }
+
+    function selectSalaryPeriod(p) {
+      selectedSalaryPeriod = p;
+      document.querySelectorAll('.sal-p-btn').forEach(btn => {
+        const active = btn.dataset.salP === p;
+        btn.className = active
+          ? 'sal-p-btn py-2 rounded-xl text-xs font-bold bg-rose-600 text-white'
+          : 'sal-p-btn py-2 rounded-xl text-xs font-bold bg-slate-950 border border-slate-700 text-slate-300';
+      });
+    }
+
+    // CRUD Renderers
+    function renderSimpleList(key, containerId, labelColor = 'text-white') {
+      const box = document.getElementById(containerId);
+      if (!box) return;
+      const arr = db[key] || [];
+      if (!arr.length) {
+        box.innerHTML = '<p class="text-slate-500 text-xs">لا توجد سجلات بعد</p>';
+        return;
+      }
+      box.innerHTML = arr.map((r, i) => `
+        <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-2">
+          <div>
+            <p class="font-bold ${labelColor}">${fmtIQD(r.amount)} د.ع ${r.title ? '• ' + r.title : ''}</p>
+            <p class="text-[11px] text-slate-400">${r.date} ${r.notes ? '— ' + r.notes : ''}</p>
+          </div>
+          <button onclick="deleteRecord('${key}', ${i})" class="px-2 py-1 rounded-lg bg-red-900/40 text-red-300 text-[11px]">حذف</button>
+        </div>
+      `).join('');
+    }
+
+    function deleteRecord(key, idx) {
+      if (!confirm('متأكد تريد حذف هذا السجل؟')) return;
+      db[key].splice(idx, 1);
+      saveDB();
+      renderAll();
+      showToast('تم الحذف');
+    }
+
+    function moveDebt(idx, dir) {
+      const n = idx + dir;
+      if (n < 0 || n >= db.debts.length) return;
+      [db.debts[idx], db.debts[n]] = [db.debts[n], db.debts[idx]];
+      saveDB();
+      renderDebts();
+    }
+
+    function toggleDebtPaid(idx) {
+      db.debts[idx].paid = !db.debts[idx].paid;
+      saveDB();
+      renderDebts();
+    }
+
+    function renderDebts() {
+      const box = document.getElementById('debtsList');
+      if (!db.debts.length) {
+        box.innerHTML = '<p class="text-slate-500">لا توجد ديون مسجلة</p>';
+        return;
+      }
+      box.innerHTML = db.debts.map((d, i) => `
+        <div class="p-3 rounded-xl bg-slate-950 border ${d.paid ? 'border-emerald-800/50 opacity-60' : 'border-red-900/40'} flex items-center justify-between gap-2">
+          <div>
+            <p class="font-bold text-white">${d.name} — ${fmtIQD(d.amount)} د.ع</p>
+            <p class="text-[11px] text-slate-400">التسديد: ${d.due} ${d.notes ? '• ' + d.notes : ''}</p>
+          </div>
+          <div class="flex items-center gap-1">
+            <button onclick="moveDebt(${i}, -1)" class="px-1.5 py-1 rounded bg-slate-800">⬆️</button>
+            <button onclick="moveDebt(${i}, 1)" class="px-1.5 py-1 rounded bg-slate-800">⬇️</button>
+            <button onclick="toggleDebtPaid(${i})" class="px-2 py-1 rounded ${d.paid ? 'bg-slate-700' : 'bg-emerald-700'} text-white">${d.paid ? 'تراجع' : 'تسديد'}</button>
+            <button onclick="deleteRecord('debts', ${i})" class="px-2 py-1 rounded bg-red-900/50 text-red-300">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAllRecords() {
+      const all = [
+        ...db.income.map(r => ({ ...r, cat: 'وارد', col: 'text-emerald-400' })),
+        ...db.miswak.map(r => ({ ...r, cat: 'مسواك', col: 'text-amber-400' })),
+        ...db.landlords.map(r => ({ ...r, cat: 'تأجير', col: 'text-indigo-400' })),
+        ...db.diesel.map(r => ({ ...r, cat: 'كاز', col: 'text-orange-400' })),
+        ...db.national.map(r => ({ ...r, cat: 'وطنية', col: 'text-cyan-400' })),
+        ...db.salaries.map(r => ({ ...r, cat: 'رواتب', col: 'text-rose-400' })),
+        ...db.extra.map(r => ({ ...r, cat: 'إضافية', col: 'text-purple-400' }))
+      ].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+      const box = document.getElementById('allRecordsList');
+      if (!all.length) {
+        box.innerHTML = '<p class="text-slate-500">لا توجد سجلات</p>';
+        return;
+      }
+      box.innerHTML = all.map(r => `
+        <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex justify-between">
+          <div>
+            <span class="font-bold ${r.col}">[${r.cat}]</span> ${fmtIQD(r.amount)} د.ع
+            <p class="text-[11px] text-slate-400">${r.date} ${r.title ? '• ' + r.title : ''} ${r.notes ? '— ' + r.notes : ''}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Filters for Inventory
+    function initFilterGrids() {
+      const yGrid = document.getElementById('yearsGrid');
+      const mGrid = document.getElementById('monthsGrid');
+      const dGrid = document.getElementById('daysGrid');
+      const monthNames = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+      for (let y = 2026; y <= 2036; y++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = y;
+        btn.dataset.val = y;
+        btn.className = 'flt-years py-1.5 rounded-lg text-[11px] font-bold bg-slate-900 border border-slate-800 text-slate-300';
+        btn.onclick = () => toggleFilterItem('years', String(y), btn);
+        yGrid.appendChild(btn);
+      }
+      monthNames.forEach((name, i) => {
+        const m = String(i + 1).padStart(2, '0');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = `${i+1} ${name}`;
+        btn.dataset.val = m;
+        btn.className = 'flt-months py-1.5 rounded-lg text-[11px] font-bold bg-slate-900 border border-slate-800 text-slate-300';
+        btn.onclick = () => toggleFilterItem('months', m, btn);
+        mGrid.appendChild(btn);
+      });
+      for (let d = 1; d <= 30; d++) {
+        const ds = String(d).padStart(2, '0');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = d;
+        btn.dataset.val = ds;
+        btn.className = 'flt-days py-1.5 rounded-lg text-[11px] font-bold bg-slate-900 border border-slate-800 text-slate-300';
+        btn.onclick = () => toggleFilterItem('days', ds, btn);
+        dGrid.appendChild(btn);
+      }
+    }
+
+    function toggleFilterItem(group, val, btn) {
+      if (filterState[group].has(val)) {
+        filterState[group].delete(val);
+        btn.classList.remove('bg-amber-600', 'text-white');
+        btn.classList.add('bg-slate-900', 'text-slate-300');
+      } else {
+        filterState[group].add(val);
+        btn.classList.remove('bg-slate-900', 'text-slate-300');
+        btn.classList.add('bg-amber-600', 'text-white');
+      }
+      updateFilterSummaries();
+    }
+
+    function toggleAllFilter(group, selectAll) {
+      filterState[group].clear();
+      document.querySelectorAll(`.flt-${group}`).forEach(btn => {
+        if (selectAll) {
+          filterState[group].add(btn.dataset.val);
+          btn.classList.remove('bg-slate-900', 'text-slate-300');
+          btn.classList.add('bg-amber-600', 'text-white');
+        } else {
+          btn.classList.remove('bg-amber-600', 'text-white');
+          btn.classList.add('bg-slate-900', 'text-slate-300');
+        }
+      });
+      updateFilterSummaries();
+    }
+
+    function updateFilterSummaries() {
+      document.getElementById('yearsSummary').textContent = filterState.years.size ? `${filterState.years.size} محدد` : 'الكل';
+      document.getElementById('monthsSummary').textContent = filterState.months.size ? `${filterState.months.size} محدد` : 'الكل';
+      document.getElementById('daysSummary').textContent = filterState.days.size ? `${filterState.days.size} محدد` : 'الكل';
+    }
+
+    function matchesFilter(dateStr) {
+      if (!dateStr) return false;
+      const [y, m, d] = dateStr.split('-');
+      if (filterState.years.size && !filterState.years.has(y)) return false;
+      if (filterState.months.size && !filterState.months.has(m)) return false;
+      if (filterState.days.size && !filterState.days.has(d)) return false;
+      return true;
+    }
+
+    function sumFiltered(arr) {
+      return arr.filter(r => matchesFilter(r.date)).reduce((s, r) => s + (Number(r.amount) || 0), 0);
+    }
+
+    function renderInventory() {
+      const inc = sumFiltered(db.income);
+      const mis = sumFiltered(db.miswak);
+      const ll = sumFiltered(db.landlords);
+      const diesel = sumFiltered(db.diesel);
+      const nat = sumFiltered(db.national);
+      const sal = sumFiltered(db.salaries);
+      const extra = sumFiltered(db.extra);
+      const monthsCount = filterState.months.size || 1;
+      const rentEst = (Number(db.monthlyRent) || 0) * monthsCount * (filterState.years.size || 1);
+
+      const totalExp = mis + ll + diesel + nat + sal + extra + rentEst;
+      const net = inc - totalExp;
+      const pendingDebts = db.debts.filter(d => !d.paid).reduce((s, d) => s + (Number(d.amount) || 0), 0);
+
+      document.getElementById('kpiIncome').textContent = fmtIQD(inc);
+      document.getElementById('kpiExpenses').textContent = fmtIQD(totalExp);
+      document.getElementById('kpiNet').textContent = fmtIQD(net);
+      document.getElementById('invPendingDebts').textContent = `${fmtIQD(pendingDebts)} د.ع`;
+
+      const badge = document.getElementById('invStatusBadge');
+      if (net > 0) { badge.textContent = 'رابح'; badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-900/60 text-emerald-300'; }
+      else if (net < 0) { badge.textContent = 'خاسر'; badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-red-900/60 text-red-300'; }
+      else { badge.textContent = 'متعادل'; badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-slate-800 text-slate-300'; }
+
+      const rows = [
+        ['الواردات', inc],
+        ['المسواك', mis],
+        ['حصة الإيجار المحسوبة', rentEst],
+        ['التأجير (المؤجرين)', ll],
+        ['الكاز (المولدة)', diesel],
+        ['الوطنية', nat],
+        ['رواتب الموظفين', sal],
+        ['المصاريف الإضافية', extra]
+      ];
+
+      document.getElementById('invTableBody').innerHTML = rows.map(([name, val]) => {
+        const pct = inc > 0 ? ((val / inc) * 100).toFixed(1) + '%' : '—';
+        return `<tr><td class="py-2 font-bold">${name}</td><td class="text-left py-2">${fmtIQD(val)}</td><td class="text-left py-2 text-slate-400">${pct}</td></tr>`;
+      }).join('');
+    }
+
+    function sendInventoryToTelegram() {
+      const text = `📊 جرد حسابات الكوخ
+الوارد: ${document.getElementById('kpiIncome').textContent} د.ع
+المصاريف: ${document.getElementById('kpiExpenses').textContent} د.ع
+الصافي: ${document.getElementById('kpiNet').textContent} د.ع
+الديون المستحقة: ${document.getElementById('invPendingDebts').textContent}`;
+      sendTelegram(text);
+      showToast('تم إرسال الجرد إلى التليجرام');
+    }
+
+    function sendFullReportToTelegram() {
+      const inc = db.income.reduce((s, r) => s + r.amount, 0);
+      const mis = db.miswak.reduce((s, r) => s + r.amount, 0);
+      const exp = db.landlords.reduce((s,r)=>s+r.amount,0) + db.diesel.reduce((s,r)=>s+r.amount,0) + db.national.reduce((s,r)=>s+r.amount,0) + db.salaries.reduce((s,r)=>s+r.amount,0) + db.extra.reduce((s,r)=>s+r.amount,0);
+      const debts = db.debts.filter(d => !d.paid).reduce((s, d) => s + d.amount, 0);
+      const msg = `📋 تقرير شامل - حسابات الكوخ
+إجمالي الوارد: ${fmtIQD(inc)} د.ع
+المسواك: ${fmtIQD(mis)} د.ع
+المصاريف: ${fmtIQD(exp)} د.ع
+الديون غير المسددة: ${fmtIQD(debts)} د.ع
+الصافي الكلي: ${fmtIQD(inc - mis - exp)} د.ع`;
+      sendTelegram(msg);
+      showToast('تم إرسال التقرير الشامل للتليجرام');
+    }
+
+    function saveMonthlyRent() {
+      db.monthlyRent = parseNum(document.getElementById('monthlyRentInput').value);
+      saveDB();
+      document.getElementById('dailyRentHint').textContent = `الحصة اليومية: ${fmtIQD(db.monthlyRent / 30)} د.ع`;
+      showToast('تم حفظ الإيجار الشهري');
+    }
+
+    function saveSettings() {
+      db.settings.dualCurrency = document.getElementById('dualCurrencyToggle').checked;
+      db.settings.exchangeRate = parseNum(document.getElementById('exchangeRateInput').value) || 168000;
+      db.settings.numeralStyle = document.getElementById('numeralStyleSelect').value;
+      saveDB();
+      applySettingsUI();
+      renderAll();
+    }
+
+    function applySettingsUI() {
+      document.getElementById('dualCurrencyToggle').checked = !!db.settings.dualCurrency;
+      document.getElementById('exchangeRateInput').value = fmtIQD(db.settings.exchangeRate);
+      document.getElementById('numeralStyleSelect').value = db.settings.numeralStyle || 'en';
+      document.getElementById('monthlyRentInput').value = db.monthlyRent ? fmtIQD(db.monthlyRent) : '';
+      document.getElementById('dailyRentHint').textContent = `الحصة اليومية: ${fmtIQD((db.monthlyRent || 0) / 30)} د.ع`;
+      ['incUsdWrap', 'misUsdWrap'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', !db.settings.dualCurrency);
+      });
+      const badge = document.getElementById('headerRateBadge');
+      if (db.settings.dualCurrency) {
+        badge.textContent = `100$ = ${fmtIQD(db.settings.exchangeRate)}`;
+        badge.classList.remove('hidden');
+      } else badge.classList.add('hidden');
+    }
+
+    function configurePassword() {
+      const pin = prompt('أدخل رمز PIN الرئيسي للتعديل على كلمة المرور:');
+      if (pin !== MASTER_PIN) {
+        showToast('رمز PIN غير صحيح');
+        return;
+      }
+      const newPass = prompt('أدخل كلمة المرور الجديدة (أو اتركها فارغة لإلغاء القفل):');
+      db.settings.passwordHash = newPass ? btoa(newPass) : '';
+      saveDB();
+      showToast(newPass ? 'تم تحديث كلمة المرور' : 'تم إلغاء كلمة المرور');
+    }
+
+    function downloadBackupJSON() {
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `alkoukh-backup-${todayISO()}.json`;
+      a.click();
+    }
+
+    function restoreBackupJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          db = JSON.parse(reader.result);
+          saveDB();
+          renderAll();
+          applySettingsUI();
+          showToast('تمت استعادة النسخة الاحتياطية');
+        } catch { showToast('ملف غير صالح'); }
+      };
+      reader.readAsText(file);
+    }
+
+    function renderAll() {
+      renderSimpleList('income', 'incomeList', 'text-emerald-400');
+      renderSimpleList('miswak', 'miswakList', 'text-amber-400');
+      renderSimpleList('landlords', 'landlordList', 'text-indigo-400');
+      renderSimpleList('diesel', 'dieselList', 'text-orange-400');
+      renderSimpleList('national', 'nationalList', 'text-cyan-400');
+      renderSimpleList('salaries', 'salaryList', 'text-rose-400');
+      renderSimpleList('extra', 'extraList', 'text-purple-400');
+      renderDebts();
+    }
+
+    // Bind Forms
+    document.getElementById('incomeForm').onsubmit = (e) => {
+      e.preventDefault();
+      const amount = parseNum(document.getElementById('incAmountIQD').value);
+      const date = document.getElementById('incDate').value;
+      const notes = document.getElementById('incNotes').value.trim();
+      db.income.unshift({ amount, date, notes });
+      saveDB();
+      sendTelegram(`💰 وارد جديد
+المبلغ: ${fmtIQD(amount)} د.ع
+التاريخ: ${date}${notes ? '
+ملاحظات: ' + notes : ''}`, 'incPhoto');
+      e.target.reset();
+      document.getElementById('incDate').value = todayISO();
+      renderAll();
+      showToast('تم حفظ الوارد وإرساله');
+    };
+
+    document.getElementById('miswakForm').onsubmit = (e) => {
+      e.preventDefault();
+      const amount = parseNum(document.getElementById('misAmountIQD').value);
+      const date = document.getElementById('misDate').value;
+      const notes = document.getElementById('misNotes').value.trim();
+      db.miswak.unshift({ amount, date, notes });
+      saveDB();
+      sendTelegram(`🛒 مسواك جديد
+المبلغ: ${fmtIQD(amount)} د.ع
+التاريخ: ${date}${notes ? '
+ملاحظات: ' + notes : ''}`, 'misPhoto');
+      e.target.reset();
+      document.getElementById('misDate').value = todayISO();
+      renderAll();
+      showToast('تم حفظ المسواك وإرساله');
+    };
+
+    document.getElementById('landlordForm').onsubmit = (e) => {
+      e.preventDefault();
+      const title = document.getElementById('llName').value.trim();
+      const amount = parseNum(document.getElementById('llAmount').value);
+      const date = document.getElementById('llDate').value;
+      db.landlords.unshift({ title, amount, date, notes: '' });
+      saveDB();
+      sendTelegram(`🏢 تأجير جديد
+المؤجر: ${title}
+المبلغ: ${fmtIQD(amount)} د.ع
+التاريخ: ${date}`, 'llPhoto');
+      e.target.reset();
+      document.getElementById('llDate').value = todayISO();
+      renderAll();
+    };
+
+    document.getElementById('dieselForm').onsubmit = (e) => {
+      e.preventDefault();
+      const amount = parseNum(document.getElementById('dieselAmount').value);
+      const date = document.getElementById('dieselDate').value;
+      const notes = document.getElementById('dieselNotes').value.trim();
+      db.diesel.unshift({ amount, date, notes });
+      saveDB();
+      sendTelegram(`⛽ كاز مولدة
+المبلغ: ${fmtIQD(amount)} د.ع
+التاريخ: ${date}${notes ? '
+' + notes : ''}`, 'dieselPhoto');
+      e.target.reset();
+      document.getElementById('dieselDate').value = todayISO();
+      renderAll();
+    };
+
+    document.getElementById('nationalForm').onsubmit = (e) => {
+      e.preventDefault();
+      const amount = parseNum(document.getElementById('natAmount').value);
+      const date = document.getElementById('natDate').value;
+      const notes = document.getElementById('natNotes').value.trim();
+      db.national.unshift({ amount, date, notes });
+      saveDB();
+      sendTelegram(`⚡ مصاريف وطنية
+المبلغ: ${fmtIQD(amount)} د.ع
+التاريخ: ${date}${notes ? '
+' + notes : ''}`, 'natPhoto');
+      e.target.reset();
+      document.getElementById('natDate').value = todayISO();
+      renderAll();
+    };
+
+    document.getElementById('salaryForm').onsubmit = (e) => {
+      e.preventDefault();
+      const amount = parseNum(document.getElementById('salAmount').value);
+      const date = document.getElementById('salDate').value;
+      const notes = document.getElementById('salNotes').value.trim();
+      db.salaries.unshift({ title: selectedSalaryPeriod, amount, date, notes });
+      saveDB();
+      sendTelegram(`👥 رواتب الموظفين
+الفترة: ${selectedSalaryPeriod}
+المبلغ: ${fmtIQD(amount)} د.ع
+التاريخ: ${date}${notes ? '
+' + notes : ''}`, 'salPhoto');
+      e.target.reset();
+      document.getElementById('salDate').value = todayISO();
+      renderAll();
+    };
+
+    document.getElementById('extraForm').onsubmit = (e) => {
+      e.preventDefault();
+      const amount = parseNum(document.getElementById('extraAmount').value);
+      const date = document.getElementById('extraDate').value;
+      const notes = document.getElementById('extraNotes').value.trim();
+      db.extra.unshift({ amount, date, notes });
+      saveDB();
+      sendTelegram(`📌 مصروف إضافي
+المبلغ: ${fmtIQD(amount)} د.ع
+التاريخ: ${date}${notes ? '
+' + notes : ''}`, 'extraPhoto');
+      e.target.reset();
+      document.getElementById('extraDate').value = todayISO();
+      renderAll();
+    };
+
+    document.getElementById('debtForm').onsubmit = (e) => {
+      e.preventDefault();
+      const name = document.getElementById('debtName').value.trim();
+      const amount = parseNum(document.getElementById('debtAmount').value);
+      const due = document.getElementById('debtDue').value;
+      const notes = document.getElementById('debtNotes').value.trim();
+      db.debts.unshift({ name, amount, due, notes, paid: false });
+      saveDB();
+      sendTelegram(`⚠️ دين جديد على المجمع
+الشخص: ${name}
+المبلغ: ${fmtIQD(amount)} د.ع
+تاريخ التسديد: ${due}${notes ? '
+' + notes : ''}`, 'debtPhoto');
+      e.target.reset();
+      renderDebts();
+    };
+
+    // Init
+    ['incDate', 'misDate', 'llDate', 'dieselDate', 'natDate', 'salDate', 'extraDate', 'debtDue'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = todayISO();
+    });
+    ['incAmountIQD', 'misAmountIQD', 'monthlyRentInput', 'llAmount', 'dieselAmount', 'natAmount', 'salAmount', 'extraAmount', 'debtAmount', 'exchangeRateInput'].forEach(bindCommaFormat);
+
+    // Dual currency conversion
+    document.getElementById('incAmountUSD').addEventListener('input', (e) => {
+      const usd = parseNum(e.target.value);
+      document.getElementById('incAmountIQD').value = Math.round((usd / 100) * db.settings.exchangeRate).toLocaleString('en-US');
+    });
+    document.getElementById('misAmountUSD').addEventListener('input', (e) => {
+      const usd = parseNum(e.target.value);
+      document.getElementById('misAmountIQD').value = Math.round((usd / 100) * db.settings.exchangeRate).toLocaleString('en-US');
+    });
+
+    initFilterGrids();
+    applySettingsUI();
+    renderAll();
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>

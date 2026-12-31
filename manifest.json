@@ -1,0 +1,25 @@
+{
+  "name": "حسابات الكوخ",
+  "short_name": "الكوخ",
+  "description": "نظام إدارة الواردات والمصاريف والديون والجرد - الكوخ للأزياء",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#0f172a",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
