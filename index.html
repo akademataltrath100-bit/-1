@@ -37,7 +37,7 @@
       </div>
       <div class="flex items-center gap-2">
         <span id="headerRateBadge" class="hidden text-[11px] px-2 py-1 rounded-lg bg-slate-800 text-amber-300 border border-slate-700"></span>
-        <button onclick="switchTab('settings')" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs">⚙️</button>
+        <button type="button" onclick="switchTab('settings')" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs">⚙️</button>
       </div>
     </div>
   </header>
@@ -45,13 +45,13 @@
   <!-- Tabs Navigation -->
   <nav class="sticky top-[61px] z-20 bg-slate-950/95 backdrop-blur border-b border-slate-800/80 px-2 py-2 no-print">
     <div class="max-w-2xl mx-auto flex gap-1.5 overflow-x-auto no-scrollbar">
-      <button data-tab="income" onclick="switchTab('income')" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white">الوارد</button>
-      <button data-tab="miswak" onclick="switchTab('miswak')" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800">المسواك</button>
-      <button data-tab="expenses" onclick="switchTab('expenses')" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800">المصاريف</button>
-      <button data-tab="debts" onclick="switchTab('debts')" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800">الديون</button>
-      <button data-tab="inventory" onclick="switchTab('inventory')" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800">الجرد</button>
-      <button data-tab="records" onclick="switchTab('records')" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800">السجلات</button>
-      <button data-tab="settings" onclick="switchTab('settings')" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800">الإعدادات</button>
+      <button type="button" data-tab="income" onclick="switchTab('income')" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-600 text-white">الوارد</button>
+      <button type="button" data-tab="miswak" onclick="switchTab('miswak')" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800">المسواك</button>
+      <button type="button" data-tab="expenses" onclick="switchTab('expenses')" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800">المصاريف</button>
+      <button type="button" data-tab="debts" onclick="switchTab('debts')" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800">الديون</button>
+      <button type="button" data-tab="inventory" onclick="switchTab('inventory')" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800">الجرد</button>
+      <button type="button" data-tab="records" onclick="switchTab('records')" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800">السجلات</button>
+      <button type="button" data-tab="settings" onclick="switchTab('settings')" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800">الإعدادات</button>
     </div>
   </nav>
 
@@ -75,7 +75,7 @@
           </div>
           <div>
             <label class="block text-xs text-slate-400 mb-1">التاريخ</label>
-            <input id="incDate" type="date" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-white outline-none" required>
+            <input id="incDate" type="date" dir="ltr" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-white outline-none" required>
           </div>
           <div>
             <label class="block text-xs text-slate-400 mb-1">ملاحظات (اختياري)</label>
@@ -106,12 +106,12 @@
             </div>
             <div id="misUsdWrap" class="hidden">
               <label class="block text-xs text-slate-400 mb-1">المبلغ (دولار $)</label>
-              <input id="misAmountUSD" type="text" inputmode="decimal" placeholder="مثال: 30" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-amber-300 font-bold outline-none">
+              <input id="misAmountUSD" type="text" inputmode="decimal" placeholder="مثال: 30" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-amber-300 font-bold focus:border-amber-500 outline-none">
             </div>
           </div>
           <div>
             <label class="block text-xs text-slate-400 mb-1">التاريخ</label>
-            <input id="misDate" type="date" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-white outline-none" required>
+            <input id="misDate" type="date" dir="ltr" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-white outline-none" required>
           </div>
           <div>
             <label class="block text-xs text-slate-400 mb-1">ملاحظات</label>
@@ -136,7 +136,7 @@
         <h2 class="text-base font-extrabold text-sky-400">الإيجار الشهري (يُقسم يومياً للجرد)</h2>
         <div class="flex gap-2">
           <input id="monthlyRentInput" type="text" inputmode="decimal" placeholder="مبلغ الإيجار الشهري" class="flex-1 rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white font-bold outline-none">
-          <button onclick="saveMonthlyRent()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">حفظ</button>
+          <button type="button" onclick="saveMonthlyRent()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">حفظ</button>
         </div>
         <p id="dailyRentHint" class="text-xs text-slate-400">الحصة اليومية: 0 د.ع</p>
       </div>
@@ -148,7 +148,7 @@
           <input id="llName" type="text" placeholder="اسم المؤجر" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
           <div class="grid grid-cols-2 gap-2">
             <input id="llAmount" type="text" inputmode="decimal" placeholder="مبلغ الإيجار" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
-            <input id="llDate" type="date" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
+            <input id="llDate" type="date" dir="ltr" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
           </div>
           <input id="llPhoto" type="file" accept="image/*" class="w-full text-xs text-slate-400">
           <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">إضافة مؤجر</button>
@@ -162,7 +162,7 @@
         <form id="dieselForm" class="space-y-2">
           <div class="grid grid-cols-2 gap-2">
             <input id="dieselAmount" type="text" inputmode="decimal" placeholder="المبلغ (د.ع)" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
-            <input id="dieselDate" type="date" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
+            <input id="dieselDate" type="date" dir="ltr" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
           </div>
           <input id="dieselNotes" type="text" placeholder="ملاحظات (كمية اللترات مثلاً)" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none">
           <input id="dieselPhoto" type="file" accept="image/*" class="w-full text-xs text-slate-400">
@@ -177,7 +177,7 @@
         <form id="nationalForm" class="space-y-2">
           <div class="grid grid-cols-2 gap-2">
             <input id="natAmount" type="text" inputmode="decimal" placeholder="المبلغ (د.ع)" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
-            <input id="natDate" type="date" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
+            <input id="natDate" type="date" dir="ltr" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
           </div>
           <input id="natNotes" type="text" placeholder="ملاحظات" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none">
           <input id="natPhoto" type="file" accept="image/*" class="w-full text-xs text-slate-400">
@@ -196,7 +196,7 @@
           </div>
           <div class="grid grid-cols-2 gap-2">
             <input id="salAmount" type="text" inputmode="decimal" placeholder="المبلغ (د.ع)" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
-            <input id="salDate" type="date" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
+            <input id="salDate" type="date" dir="ltr" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
           </div>
           <input id="salNotes" type="text" placeholder="ملاحظات (اختياري)" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none">
           <input id="salPhoto" type="file" accept="image/*" class="w-full text-xs text-slate-400">
@@ -211,7 +211,7 @@
         <form id="extraForm" class="space-y-2">
           <div class="grid grid-cols-2 gap-2">
             <input id="extraAmount" type="text" inputmode="decimal" placeholder="المبلغ (د.ع)" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
-            <input id="extraDate" type="date" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
+            <input id="extraDate" type="date" dir="ltr" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
           </div>
           <input id="extraNotes" type="text" placeholder="تفاصيل المصروف" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none">
           <input id="extraPhoto" type="file" accept="image/*" class="w-full text-xs text-slate-400">
@@ -229,7 +229,7 @@
           <input id="debtName" type="text" placeholder="اسم الشخص / الجهة" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-white outline-none" required>
           <div class="grid grid-cols-2 gap-2">
             <input id="debtAmount" type="text" inputmode="decimal" placeholder="المبلغ (د.ع)" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-white font-bold outline-none" required>
-            <input id="debtDue" type="date" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-white outline-none" required>
+            <input id="debtDue" type="date" dir="ltr" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-white outline-none" required>
           </div>
           <textarea id="debtNotes" rows="2" placeholder="ملاحظات" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none"></textarea>
           <input id="debtPhoto" type="file" accept="image/*" class="w-full text-xs text-slate-400">
@@ -247,7 +247,6 @@
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3 no-print">
         <h2 class="text-lg font-extrabold text-amber-400">الجرد المحاسبي</h2>
 
-        <!-- السنوات (مطوية) -->
         <details class="bg-slate-950 border border-slate-800 rounded-xl p-3">
           <summary class="cursor-pointer font-bold text-xs text-slate-200 flex justify-between">
             <span>السنوات (2026 إلى 2036)</span>
@@ -262,7 +261,6 @@
           </div>
         </details>
 
-        <!-- الأشهر (مطوية) -->
         <details class="bg-slate-950 border border-slate-800 rounded-xl p-3">
           <summary class="cursor-pointer font-bold text-xs text-slate-200 flex justify-between">
             <span>الأشهر (1 إلى 12)</span>
@@ -277,7 +275,6 @@
           </div>
         </details>
 
-        <!-- الأيام (مطوية) -->
         <details class="bg-slate-950 border border-slate-800 rounded-xl p-3">
           <summary class="cursor-pointer font-bold text-xs text-slate-200 flex justify-between">
             <span>الأيام (1 إلى 30)</span>
@@ -292,7 +289,7 @@
           </div>
         </details>
 
-        <button onclick="renderInventory()" class="w-full py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-extrabold">عرض الجرد</button>
+        <button type="button" onclick="renderInventory()" class="w-full py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-extrabold">عرض الجرد</button>
       </div>
 
       <div id="inventoryReport" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-4 print-card">
@@ -332,8 +329,8 @@
           <span id="invPendingDebts" class="font-extrabold text-red-400">0 د.ع</span>
         </div>
         <div class="grid grid-cols-2 gap-2 no-print">
-          <button onclick="window.print()" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">تصدير PDF</button>
-          <button onclick="sendInventoryToTelegram()" class="py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">إرسال للتليجرام</button>
+          <button type="button" onclick="window.print()" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">تصدير PDF</button>
+          <button type="button" onclick="sendInventoryToTelegram()" class="py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">إرسال للتليجرام</button>
         </div>
       </div>
     </section>
@@ -344,8 +341,8 @@
         <div class="flex items-center justify-between">
           <h2 class="text-base font-extrabold text-white">كل السجلات</h2>
           <div class="flex gap-1.5">
-            <button onclick="window.print()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-[11px] font-bold">PDF</button>
-            <button onclick="sendFullReportToTelegram()" class="px-2.5 py-1.5 rounded-lg bg-sky-600 text-[11px] font-bold text-white">تليجرام</button>
+            <button type="button" onclick="window.print()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-[11px] font-bold">PDF</button>
+            <button type="button" onclick="sendFullReportToTelegram()" class="px-2.5 py-1.5 rounded-lg bg-sky-600 text-[11px] font-bold text-white">تليجرام</button>
           </div>
         </div>
         <div id="allRecordsList" class="space-y-2 text-xs"></div>
@@ -376,9 +373,9 @@
 
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
         <h2 class="text-base font-extrabold text-sky-400">التقارير والنسخ الاحتياطي</h2>
-        <button onclick="sendFullReportToTelegram()" class="w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm">إرسال تقرير شامل للتليجرام</button>
+        <button type="button" onclick="sendFullReportToTelegram()" class="w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm">إرسال تقرير شامل للتليجرام</button>
         <div class="grid grid-cols-2 gap-2">
-          <button onclick="downloadBackupJSON()" class="py-2.5 rounded-xl bg-slate-800 text-emerald-300 text-xs font-bold">تحميل نسخة احتياطية</button>
+          <button type="button" onclick="downloadBackupJSON()" class="py-2.5 rounded-xl bg-slate-800 text-emerald-300 text-xs font-bold">تحميل نسخة احتياطية</button>
           <label class="py-2.5 rounded-xl bg-slate-800 text-amber-300 text-xs font-bold text-center cursor-pointer">
             استعادة نسخة
             <input type="file" accept=".json" onchange="restoreBackupJSON(event)" class="hidden">
@@ -388,7 +385,7 @@
 
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
         <h2 class="text-base font-extrabold text-rose-400">الحماية وكلمة المرور (PIN: 668762 للتعديل)</h2>
-        <button onclick="configurePassword()" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">إضافة / تغيير / إيقاف كلمة المرور</button>
+        <button type="button" onclick="configurePassword()" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">إضافة / تغيير / إيقاف كلمة المرور</button>
       </div>
     </section>
 
@@ -398,22 +395,18 @@
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-600 text-white text-xs font-bold shadow-xl"></div>
 
   <script>
-    // =========================================================================
-    // إعدادات التليجرام (عدّل التوكن ومعرفات الأشخاص هنا قبل الرفع على Netlify)
-    // =========================================================================
     const TELEGRAM_CONFIG = {
-      botToken: '9182151362:AAFsP0NUfZGWW1xnTMXCNNtTZxFS7LMxyVE', // ضع توكن البوت هنا من BotFather
+      botToken: '9182151362:AAFsP0NUfZGWW1xnTMXCNNtTZxFS7LMxyVE',
       recipients: [
-           '313000268',
-           '5039898198',
-           '717646614'
+        '313000268',
+        '5039898198',
+        '717646614'
       ]
     };
 
-    // رمز PIN الرئيسي لتعديل أو إلغاء كلمة المرور
     const MASTER_PIN = '668762';
-
     const STORAGE_KEY = 'alkoukh_finance_data_v1';
+
     const defaultData = {
       income: [],
       miswak: [],
@@ -433,7 +426,21 @@
       }
     };
 
-    let db = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || structuredClone(defaultData);
+    function cloneDefault() {
+      return typeof structuredClone === 'function'
+        ? structuredClone(defaultData)
+        : JSON.parse(JSON.stringify(defaultData));
+    }
+
+    let db = (() => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...cloneDefault(), ...JSON.parse(raw) } : cloneDefault();
+      } catch {
+        return cloneDefault();
+      }
+    })();
+
     let selectedSalaryPeriod = 'من يوم 1 إلى 15';
     let filterState = {
       years: new Set(),
@@ -481,7 +488,6 @@
       });
     }
 
-    // Telegram API
     async function sendTelegram(text, fileInputId = null) {
       if (!TELEGRAM_CONFIG.botToken || !TELEGRAM_CONFIG.recipients.length) return;
       const fileEl = fileInputId ? document.getElementById(fileInputId) : null;
@@ -506,7 +512,6 @@
       }
     }
 
-    // Navigation
     function switchTab(tab) {
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
       const target = document.getElementById(`tab-${tab}`);
@@ -533,7 +538,6 @@
       });
     }
 
-    // CRUD Renderers
     function renderSimpleList(key, containerId, labelColor = 'text-white') {
       const box = document.getElementById(containerId);
       if (!box) return;
@@ -548,7 +552,7 @@
             <p class="font-bold ${labelColor}">${fmtIQD(r.amount)} د.ع ${r.title ? '• ' + r.title : ''}</p>
             <p class="text-[11px] text-slate-400">${r.date} ${r.notes ? '— ' + r.notes : ''}</p>
           </div>
-          <button onclick="deleteRecord('${key}', ${i})" class="px-2 py-1 rounded-lg bg-red-900/40 text-red-300 text-[11px]">حذف</button>
+          <button type="button" onclick="deleteRecord('${key}', ${i})" class="px-2 py-1 rounded-lg bg-red-900/40 text-red-300 text-[11px]">حذف</button>
         </div>
       `).join('');
     }
@@ -588,10 +592,10 @@
             <p class="text-[11px] text-slate-400">التسديد: ${d.due} ${d.notes ? '• ' + d.notes : ''}</p>
           </div>
           <div class="flex items-center gap-1">
-            <button onclick="moveDebt(${i}, -1)" class="px-1.5 py-1 rounded bg-slate-800">⬆️</button>
-            <button onclick="moveDebt(${i}, 1)" class="px-1.5 py-1 rounded bg-slate-800">⬇️</button>
-            <button onclick="toggleDebtPaid(${i})" class="px-2 py-1 rounded ${d.paid ? 'bg-slate-700' : 'bg-emerald-700'} text-white">${d.paid ? 'تراجع' : 'تسديد'}</button>
-            <button onclick="deleteRecord('debts', ${i})" class="px-2 py-1 rounded bg-red-900/50 text-red-300">✕</button>
+            <button type="button" onclick="moveDebt(${i}, -1)" class="px-1.5 py-1 rounded bg-slate-800">⬆️</button>
+            <button type="button" onclick="moveDebt(${i}, 1)" class="px-1.5 py-1 rounded bg-slate-800">⬇️</button>
+            <button type="button" onclick="toggleDebtPaid(${i})" class="px-2 py-1 rounded ${d.paid ? 'bg-slate-700' : 'bg-emerald-700'} text-white">${d.paid ? 'تراجع' : 'تسديد'}</button>
+            <button type="button" onclick="deleteRecord('debts', ${i})" class="px-2 py-1 rounded bg-red-900/50 text-red-300">✕</button>
           </div>
         </div>
       `).join('');
@@ -623,7 +627,6 @@
       `).join('');
     }
 
-    // Filters for Inventory
     function initFilterGrids() {
       const yGrid = document.getElementById('yearsGrid');
       const mGrid = document.getElementById('monthsGrid');
@@ -751,11 +754,7 @@
     }
 
     function sendInventoryToTelegram() {
-      const text = `📊 جرد حسابات الكوخ
-الوارد: ${document.getElementById('kpiIncome').textContent} د.ع
-المصاريف: ${document.getElementById('kpiExpenses').textContent} د.ع
-الصافي: ${document.getElementById('kpiNet').textContent} د.ع
-الديون المستحقة: ${document.getElementById('invPendingDebts').textContent}`;
+      const text = `📊 جرد حسابات الكوخ\nالوارد: ${document.getElementById('kpiIncome').textContent} د.ع\nالمصاريف: ${document.getElementById('kpiExpenses').textContent} د.ع\nالصافي: ${document.getElementById('kpiNet').textContent} د.ع\nالديون المستحقة: ${document.getElementById('invPendingDebts').textContent}`;
       sendTelegram(text);
       showToast('تم إرسال الجرد إلى التليجرام');
     }
@@ -765,12 +764,7 @@
       const mis = db.miswak.reduce((s, r) => s + r.amount, 0);
       const exp = db.landlords.reduce((s,r)=>s+r.amount,0) + db.diesel.reduce((s,r)=>s+r.amount,0) + db.national.reduce((s,r)=>s+r.amount,0) + db.salaries.reduce((s,r)=>s+r.amount,0) + db.extra.reduce((s,r)=>s+r.amount,0);
       const debts = db.debts.filter(d => !d.paid).reduce((s, d) => s + d.amount, 0);
-      const msg = `📋 تقرير شامل - حسابات الكوخ
-إجمالي الوارد: ${fmtIQD(inc)} د.ع
-المسواك: ${fmtIQD(mis)} د.ع
-المصاريف: ${fmtIQD(exp)} د.ع
-الديون غير المسددة: ${fmtIQD(debts)} د.ع
-الصافي الكلي: ${fmtIQD(inc - mis - exp)} د.ع`;
+      const msg = `📋 تقرير شامل - حسابات الكوخ\nإجمالي الوارد: ${fmtIQD(inc)} د.ع\nالمسواك: ${fmtIQD(mis)} د.ع\nالمصاريف: ${fmtIQD(exp)} د.ع\nالديون غير المسددة: ${fmtIQD(debts)} د.ع\nالصافي الكلي: ${fmtIQD(inc - mis - exp)} د.ع`;
       sendTelegram(msg);
       showToast('تم إرسال التقرير الشامل للتليجرام');
     }
@@ -833,7 +827,7 @@
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          db = JSON.parse(reader.result);
+          db = { ...cloneDefault(), ...JSON.parse(reader.result) };
           saveDB();
           renderAll();
           applySettingsUI();
@@ -854,7 +848,6 @@
       renderDebts();
     }
 
-    // Bind Forms
     document.getElementById('incomeForm').onsubmit = (e) => {
       e.preventDefault();
       const amount = parseNum(document.getElementById('incAmountIQD').value);
@@ -862,10 +855,7 @@
       const notes = document.getElementById('incNotes').value.trim();
       db.income.unshift({ amount, date, notes });
       saveDB();
-      sendTelegram(`💰 وارد جديد
-المبلغ: ${fmtIQD(amount)} د.ع
-التاريخ: ${date}${notes ? '
-ملاحظات: ' + notes : ''}`, 'incPhoto');
+      sendTelegram(`💰 وارد جديد\nالمبلغ: ${fmtIQD(amount)} د.ع\nالتاريخ: ${date}${notes ? '\nملاحظات: ' + notes : ''}`, 'incPhoto');
       e.target.reset();
       document.getElementById('incDate').value = todayISO();
       renderAll();
@@ -879,10 +869,7 @@
       const notes = document.getElementById('misNotes').value.trim();
       db.miswak.unshift({ amount, date, notes });
       saveDB();
-      sendTelegram(`🛒 مسواك جديد
-المبلغ: ${fmtIQD(amount)} د.ع
-التاريخ: ${date}${notes ? '
-ملاحظات: ' + notes : ''}`, 'misPhoto');
+      sendTelegram(`🛒 مسواك جديد\nالمبلغ: ${fmtIQD(amount)} د.ع\nالتاريخ: ${date}${notes ? '\nملاحظات: ' + notes : ''}`, 'misPhoto');
       e.target.reset();
       document.getElementById('misDate').value = todayISO();
       renderAll();
@@ -896,10 +883,7 @@
       const date = document.getElementById('llDate').value;
       db.landlords.unshift({ title, amount, date, notes: '' });
       saveDB();
-      sendTelegram(`🏢 تأجير جديد
-المؤجر: ${title}
-المبلغ: ${fmtIQD(amount)} د.ع
-التاريخ: ${date}`, 'llPhoto');
+      sendTelegram(`🏢 تأجير جديد\nالمؤجر: ${title}\nالمبلغ: ${fmtIQD(amount)} د.ع\nالتاريخ: ${date}`, 'llPhoto');
       e.target.reset();
       document.getElementById('llDate').value = todayISO();
       renderAll();
@@ -912,10 +896,7 @@
       const notes = document.getElementById('dieselNotes').value.trim();
       db.diesel.unshift({ amount, date, notes });
       saveDB();
-      sendTelegram(`⛽ كاز مولدة
-المبلغ: ${fmtIQD(amount)} د.ع
-التاريخ: ${date}${notes ? '
-' + notes : ''}`, 'dieselPhoto');
+      sendTelegram(`⛽ كاز مولدة\nالمبلغ: ${fmtIQD(amount)} د.ع\nالتاريخ: ${date}${notes ? '\n' + notes : ''}`, 'dieselPhoto');
       e.target.reset();
       document.getElementById('dieselDate').value = todayISO();
       renderAll();
@@ -928,10 +909,7 @@
       const notes = document.getElementById('natNotes').value.trim();
       db.national.unshift({ amount, date, notes });
       saveDB();
-      sendTelegram(`⚡ مصاريف وطنية
-المبلغ: ${fmtIQD(amount)} د.ع
-التاريخ: ${date}${notes ? '
-' + notes : ''}`, 'natPhoto');
+      sendTelegram(`⚡ مصاريف وطنية\nالمبلغ: ${fmtIQD(amount)} د.ع\nالتاريخ: ${date}${notes ? '\n' + notes : ''}`, 'natPhoto');
       e.target.reset();
       document.getElementById('natDate').value = todayISO();
       renderAll();
@@ -944,11 +922,7 @@
       const notes = document.getElementById('salNotes').value.trim();
       db.salaries.unshift({ title: selectedSalaryPeriod, amount, date, notes });
       saveDB();
-      sendTelegram(`👥 رواتب الموظفين
-الفترة: ${selectedSalaryPeriod}
-المبلغ: ${fmtIQD(amount)} د.ع
-التاريخ: ${date}${notes ? '
-' + notes : ''}`, 'salPhoto');
+      sendTelegram(`👥 رواتب الموظفين\nالفترة: ${selectedSalaryPeriod}\nالمبلغ: ${fmtIQD(amount)} د.ع\nالتاريخ: ${date}${notes ? '\n' + notes : ''}`, 'salPhoto');
       e.target.reset();
       document.getElementById('salDate').value = todayISO();
       renderAll();
@@ -961,10 +935,7 @@
       const notes = document.getElementById('extraNotes').value.trim();
       db.extra.unshift({ amount, date, notes });
       saveDB();
-      sendTelegram(`📌 مصروف إضافي
-المبلغ: ${fmtIQD(amount)} د.ع
-التاريخ: ${date}${notes ? '
-' + notes : ''}`, 'extraPhoto');
+      sendTelegram(`📌 مصروف إضافي\nالمبلغ: ${fmtIQD(amount)} د.ع\nالتاريخ: ${date}${notes ? '\n' + notes : ''}`, 'extraPhoto');
       e.target.reset();
       document.getElementById('extraDate').value = todayISO();
       renderAll();
@@ -978,23 +949,18 @@
       const notes = document.getElementById('debtNotes').value.trim();
       db.debts.unshift({ name, amount, due, notes, paid: false });
       saveDB();
-      sendTelegram(`⚠️ دين جديد على المجمع
-الشخص: ${name}
-المبلغ: ${fmtIQD(amount)} د.ع
-تاريخ التسديد: ${due}${notes ? '
-' + notes : ''}`, 'debtPhoto');
+      sendTelegram(`⚠️ دين جديد على المجمع\nالشخص: ${name}\nالمبلغ: ${fmtIQD(amount)} د.ع\nتاريخ التسديد: ${due}${notes ? '\n' + notes : ''}`, 'debtPhoto');
       e.target.reset();
+      document.getElementById('debtDue').value = todayISO();
       renderDebts();
     };
 
-    // Init
     ['incDate', 'misDate', 'llDate', 'dieselDate', 'natDate', 'salDate', 'extraDate', 'debtDue'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.value = todayISO();
     });
     ['incAmountIQD', 'misAmountIQD', 'monthlyRentInput', 'llAmount', 'dieselAmount', 'natAmount', 'salAmount', 'extraAmount', 'debtAmount', 'exchangeRateInput'].forEach(bindCommaFormat);
 
-    // Dual currency conversion
     document.getElementById('incAmountUSD').addEventListener('input', (e) => {
       const usd = parseNum(e.target.value);
       document.getElementById('incAmountIQD').value = Math.round((usd / 100) * db.settings.exchangeRate).toLocaleString('en-US');
