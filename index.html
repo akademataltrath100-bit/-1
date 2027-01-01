@@ -26,7 +26,7 @@
 <body class="bg-slate-950 text-slate-100 min-h-screen">
 
   <div class="lg:flex min-h-screen">
-    <!-- Desktop Sidebar (Right side in RTL) -->
+    <!-- Desktop Sidebar -->
     <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 lg:right-0 bg-slate-900 border-l border-slate-800 z-30 no-print">
       <div class="p-5 border-b border-slate-800 flex items-center gap-3">
         <img src="logo.png" alt="الكوخ" class="w-10 h-10 rounded-xl object-contain bg-slate-950 border border-amber-500/30 p-0.5" onerror="this.style.display='none'">
@@ -86,7 +86,7 @@
         </div>
       </header>
 
-      <!-- Mobile Tabs Navigation -->
+      <!-- Mobile Tabs -->
       <nav class="lg:hidden sticky top-[61px] z-20 bg-slate-950/95 backdrop-blur border-b border-slate-800/80 px-2 py-2 no-print">
         <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
           <button type="button" data-tab="income" class="tab-btn-mob shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-600 text-white">الوارد</button>
@@ -98,7 +98,7 @@
         </div>
       </nav>
 
-      <!-- Top KPI Summary Bar -->
+      <!-- Top KPI Bar -->
       <div class="max-w-7xl w-full mx-auto px-4 pt-4 no-print">
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
           <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
@@ -387,7 +387,7 @@
 
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
               <h2 class="text-base font-extrabold text-sky-400">التقارير والنسخ الاحتياطي</h2>
-              <p class="text-xs text-slate-400 leading-relaxed">يتم إرسال التقرير تلقائياً الساعة 12:00 منتصف الليل بتوقيت بغداد عند فتح التطبيق، أو يدوياً عبر الزر أدناه إلى جميع المستلمين الأربعة.</p>
+              <p class="text-xs text-slate-400 leading-relaxed">يتم إرسال التقرير تلقائياً الساعة 12:00 منتصف الليل بتوقيت بغداد عند فتح التطبيق، أو يدوياً عبر الزر أدناه عبر Supabase.</p>
               <p id="lastAutoSendLabel" class="text-xs text-emerald-400 font-bold">آخر إرسال تلقائي: لا يوجد</p>
               <button type="button" id="sendFullTgBtn" class="w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm transition">إرسال تقرير شامل للتليجرام</button>
               <div class="grid grid-cols-2 gap-3">
@@ -420,14 +420,9 @@
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-600 text-white text-xs font-bold shadow-xl"></div>
 
   <script>
-    const TELEGRAM_CONFIG = {
-      botToken: '9182151362:AAFsP0NUfZGWW1xnTMXCNNtTZxFS7LMxyVE',
-      recipients: [
-        '313000268',
-        '5039898198',
-        '717646614',
-        '1376344677'
-      ]
+    const SUPABASE_CONFIG = {
+      functionUrl: 'https://hvhbsncvfcpvutybeprs.supabase.co/functions/v1/daily-backup',
+      anonKey: 'sb_publishable_yfdoC75F8WlyA49iOE0-NA_v1UMnJmM'
     };
 
     const STORAGE_KEY = 'alkoukh_finance_data_v2';
@@ -481,7 +476,7 @@
       t.textContent = msg;
       t.classList.remove('hidden');
       clearTimeout(t._timer);
-      t._timer = setTimeout(() => t.classList.add('hidden'), 2600);
+      t._timer = setTimeout(() => t.classList.add('hidden'), 3000);
     }
 
     function parseNum(str) {
@@ -540,15 +535,29 @@
     }
 
     async function sendTelegram(text) {
-      if (!TELEGRAM_CONFIG.botToken || !TELEGRAM_CONFIG.recipients.length) return;
-      for (const chatId of TELEGRAM_CONFIG.recipients) {
-        try {
-          await fetch(`https://api.telegram.org/bot${TELEGRAM_CONFIG.botToken}/sendMessage`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ chat_id: chatId, text })
-          });
-        } catch (e) { console.error(e); }
+      if (!SUPABASE_CONFIG.functionUrl || !SUPABASE_CONFIG.anonKey || SUPABASE_CONFIG.anonKey.includes('ضع_هنا')) {
+        showToast('أضف مفتاح Supabase anonKey أولاً');
+        return;
+      }
+      try {
+        const res = await fetch(SUPABASE_CONFIG.functionUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_CONFIG.anonKey,
+            'Authorization': `Bearer ${SUPABASE_CONFIG.anonKey}`
+          },
+          body: JSON.stringify({ text })
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          showToast(`تم الإرسال (${data.sent_to ?? 'تم'})`);
+        } else {
+          showToast(`فشل الإرسال: ${data.error || res.status}`);
+        }
+      } catch (e) {
+        console.error(e);
+        showToast('تعذر الاتصال بـ Supabase');
       }
     }
 
@@ -761,13 +770,7 @@
       const diesel = db.diesel.reduce((s, r) => s + (Number(r.amount) || 0), 0);
       const nat = db.national.reduce((s, r) => s + (Number(r.amount) || 0), 0);
       const totalExp = mis + diesel + nat;
-      return `📋 تقرير شامل - حسابات الكوخ
-إجمالي الوارد: ${fmtIQD(inc)} د.ع
-المسواك: ${fmtIQD(mis)} د.ع
-صرف الكاز (المولدة): ${fmtIQD(diesel)} د.ع
-صرف الوطنية: ${fmtIQD(nat)} د.ع
-إجمالي الصرف: ${fmtIQD(totalExp)} د.ع
-الصافي الكلي: ${fmtIQD(inc - totalExp)} د.ع`;
+      return `📋 تقرير شامل - حسابات الكوخ\nإجمالي الوارد: ${fmtIQD(inc)} د.ع\nالمسواك: ${fmtIQD(mis)} د.ع\nصرف الكاز (المولدة): ${fmtIQD(diesel)} د.ع\nصرف الوطنية: ${fmtIQD(nat)} د.ع\nإجمالي الصرف: ${fmtIQD(totalExp)} د.ع\nالصافي الكلي: ${fmtIQD(inc - totalExp)} د.ع`;
     }
 
     function checkMidnightBaghdadSend() {
@@ -952,20 +955,14 @@
       document.getElementById('recCatFilter').addEventListener('change', renderAllRecords);
 
       document.getElementById('sendInvTgBtn').addEventListener('click', () => {
-        const text = `📊 جرد حسابات الكوخ
-الوارد: ${document.getElementById('kpiIncome').textContent} د.ع
-إجمالي الصرف: ${document.getElementById('kpiExpenses').textContent} د.ع
-الصافي: ${document.getElementById('kpiNet').textContent} د.ع`;
+        const text = `📊 جرد حسابات الكوخ\nالوارد: ${document.getElementById('kpiIncome').textContent} د.ع\nإجمالي الصرف: ${document.getElementById('kpiExpenses').textContent} د.ع\nالصافي: ${document.getElementById('kpiNet').textContent} د.ع`;
         sendTelegram(text);
-        showToast('تم إرسال الجرد إلى التليجرام');
       });
       document.getElementById('sendRecTgBtn').addEventListener('click', () => {
         sendTelegram(buildFullReportText());
-        showToast('تم إرسال التقرير الشامل للتليجرام');
       });
       document.getElementById('sendFullTgBtn').addEventListener('click', () => {
         sendTelegram(buildFullReportText());
-        showToast('تم إرسال التقرير الشامل للتليجرام');
       });
 
       document.getElementById('dualCurrencyToggle').addEventListener('change', saveSettings);
