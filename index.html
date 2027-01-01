@@ -23,373 +23,398 @@
     }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen pb-24">
+<body class="bg-slate-950 text-slate-100 min-h-screen">
 
-  <!-- Header -->
-  <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur border-b border-slate-800 px-4 py-3 no-print">
-    <div class="max-w-2xl mx-auto flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <img src="logo.png" alt="الكوخ" class="w-9 h-9 rounded-xl object-contain bg-slate-950 border border-amber-500/30 p-0.5" onerror="this.style.display='none'">
+  <div class="lg:flex min-h-screen">
+    <!-- Desktop Sidebar (Right side in RTL) -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 lg:right-0 bg-slate-900 border-l border-slate-800 z-30 no-print">
+      <div class="p-5 border-b border-slate-800 flex items-center gap-3">
+        <img src="logo.png" alt="الكوخ" class="w-10 h-10 rounded-xl object-contain bg-slate-950 border border-amber-500/30 p-0.5" onerror="this.style.display='none'">
         <div>
           <h1 class="text-base font-extrabold text-amber-400 leading-tight">حسابات الكوخ</h1>
-          <p class="text-[11px] text-slate-400">إدارة الواردات والمصاريف والجرد</p>
+          <p class="text-[11px] text-slate-400">الكوخ للأزياء</p>
         </div>
       </div>
-      <div class="flex items-center gap-2">
-        <span id="headerRateBadge" class="hidden text-[11px] px-2 py-1 rounded-lg bg-slate-800 text-amber-300 border border-slate-700"></span>
-        <button type="button" onclick="switchTab('settings')" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs">⚙️</button>
+
+      <nav class="flex-1 p-3 space-y-1.5 overflow-y-auto">
+        <button type="button" data-tab="income" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold bg-amber-600 text-white transition">
+          <span>💰</span><span>الوارد</span>
+        </button>
+        <button type="button" data-tab="miswak" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-slate-300 hover:bg-slate-800 transition">
+          <span>🛒</span><span>المسواك</span>
+        </button>
+        <button type="button" data-tab="electricity" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-slate-300 hover:bg-slate-800 transition">
+          <span>⚡</span><span>مصاريف الكهرباء</span>
+        </button>
+        <button type="button" data-tab="inventory" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-slate-300 hover:bg-slate-800 transition">
+          <span>📊</span><span>الجرد</span>
+        </button>
+        <button type="button" data-tab="records" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-slate-300 hover:bg-slate-800 transition">
+          <span>📋</span><span>السجلات</span>
+        </button>
+        <button type="button" data-tab="settings" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-slate-300 hover:bg-slate-800 transition">
+          <span>⚙️</span><span>الإعدادات</span>
+        </button>
+      </nav>
+
+      <div class="p-4 border-t border-slate-800 space-y-2 text-xs">
+        <div class="flex items-center justify-between text-slate-400">
+          <span>توقيت بغداد</span>
+          <span id="baghdadClock" class="font-bold text-emerald-400" dir="ltr">--:--</span>
+        </div>
+        <div id="sidebarRateBadge" class="hidden px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-amber-300 text-center font-bold"></div>
+      </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="flex-1 lg:mr-64 flex flex-col min-h-screen">
+
+      <!-- Mobile Header -->
+      <header class="lg:hidden sticky top-0 z-30 bg-slate-900/95 backdrop-blur border-b border-slate-800 px-4 py-3 no-print">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <img src="logo.png" alt="الكوخ" class="w-9 h-9 rounded-xl object-contain bg-slate-950 border border-amber-500/30 p-0.5" onerror="this.style.display='none'">
+            <div>
+              <h1 class="text-base font-extrabold text-amber-400 leading-tight">حسابات الكوخ</h1>
+              <p class="text-[11px] text-slate-400">إدارة الواردات والمسواك والكهرباء والجرد</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="headerRateBadge" class="hidden text-[11px] px-2 py-1 rounded-lg bg-slate-800 text-amber-300 border border-slate-700"></span>
+            <button type="button" data-tab-jump="settings" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs">⚙️</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Mobile Tabs Navigation -->
+      <nav class="lg:hidden sticky top-[61px] z-20 bg-slate-950/95 backdrop-blur border-b border-slate-800/80 px-2 py-2 no-print">
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+          <button type="button" data-tab="income" class="tab-btn-mob shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-600 text-white">الوارد</button>
+          <button type="button" data-tab="miswak" class="tab-btn-mob shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800">المسواك</button>
+          <button type="button" data-tab="electricity" class="tab-btn-mob shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800">مصاريف الكهرباء</button>
+          <button type="button" data-tab="inventory" class="tab-btn-mob shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800">الجرد</button>
+          <button type="button" data-tab="records" class="tab-btn-mob shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800">السجلات</button>
+          <button type="button" data-tab="settings" class="tab-btn-mob shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800">الإعدادات</button>
+        </div>
+      </nav>
+
+      <!-- Top KPI Summary Bar -->
+      <div class="max-w-7xl w-full mx-auto px-4 pt-4 no-print">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+            <p class="text-[11px] text-slate-400">إجمالي الوارد</p>
+            <p id="topKpiIncome" class="text-lg font-extrabold text-emerald-400 mt-1">0 د.ع</p>
+          </div>
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+            <p class="text-[11px] text-slate-400">إجمالي المسواك</p>
+            <p id="topKpiMiswak" class="text-lg font-extrabold text-amber-400 mt-1">0 د.ع</p>
+          </div>
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+            <p class="text-[11px] text-slate-400">مصاريف الكهرباء</p>
+            <p id="topKpiElec" class="text-lg font-extrabold text-orange-400 mt-1">0 د.ع</p>
+          </div>
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+            <p class="text-[11px] text-slate-400">الصافي الكلي</p>
+            <p id="topKpiNet" class="text-lg font-extrabold text-sky-400 mt-1">0 د.ع</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <main class="max-w-7xl w-full mx-auto p-4 pb-24 lg:pb-8 flex-1">
+
+        <!-- 1. الوارد -->
+        <section id="tab-income" class="tab-panel">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4 h-fit">
+              <h2 class="text-lg font-extrabold text-emerald-400">تسجيل الوارد</h2>
+              <form id="incomeForm" class="space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs text-slate-400 mb-1">المبلغ (دينار عراقي)</label>
+                    <input id="incAmountIQD" type="text" inputmode="decimal" placeholder="مثال: 250,000" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-white font-bold focus:border-emerald-500 outline-none" required>
+                  </div>
+                  <div id="incUsdWrap" class="hidden">
+                    <label class="block text-xs text-slate-400 mb-1">المبلغ (دولار $)</label>
+                    <input id="incAmountUSD" type="text" inputmode="decimal" placeholder="مثال: 100" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-amber-300 font-bold focus:border-amber-500 outline-none">
+                  </div>
+                </div>
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <label class="text-xs text-slate-400">التاريخ</label>
+                    <span id="incDayNameBadge" class="text-[11px] font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-800/50 px-2 py-0.5 rounded-lg">—</span>
+                  </div>
+                  <input id="incDate" type="date" dir="ltr" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-white outline-none" required>
+                </div>
+                <div>
+                  <label class="block text-xs text-slate-400 mb-1">ملاحظات (اختياري)</label>
+                  <textarea id="incNotes" rows="3" placeholder="تفاصيل إضافية..." class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold transition">حفظ</button>
+              </form>
+            </div>
+            <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col">
+              <h3 class="text-sm font-bold text-slate-300 mb-3">سجل الواردات</h3>
+              <div id="incomeList" class="space-y-2 text-sm max-h-[60vh] overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. المسواك -->
+        <section id="tab-miswak" class="tab-panel hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4 h-fit">
+              <h2 class="text-lg font-extrabold text-amber-400">تسجيل المسواك</h2>
+              <form id="miswakForm" class="space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs text-slate-400 mb-1">المبلغ (دينار عراقي)</label>
+                    <input id="misAmountIQD" type="text" inputmode="decimal" placeholder="مثال: 50,000" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-white font-bold focus:border-amber-500 outline-none" required>
+                  </div>
+                  <div id="misUsdWrap" class="hidden">
+                    <label class="block text-xs text-slate-400 mb-1">المبلغ (دولار $)</label>
+                    <input id="misAmountUSD" type="text" inputmode="decimal" placeholder="مثال: 30" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-amber-300 font-bold outline-none">
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs text-slate-400 mb-1">التاريخ</label>
+                  <input id="misDate" type="date" dir="ltr" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-white outline-none" required>
+                </div>
+                <div>
+                  <label class="block text-xs text-slate-400 mb-1">ملاحظات</label>
+                  <textarea id="misNotes" rows="3" placeholder="شنو تم شراؤه..." class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-extrabold transition">حفظ</button>
+              </form>
+            </div>
+            <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col">
+              <h3 class="text-sm font-bold text-slate-300 mb-3">سجل المسواك</h3>
+              <div id="miswakList" class="space-y-2 text-sm max-h-[60vh] overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. مصاريف الكهرباء -->
+        <section id="tab-electricity" class="tab-panel hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+              <h2 class="text-base font-extrabold text-orange-400">صرف الكاز (المولدة)</h2>
+              <form id="dieselForm" class="space-y-3">
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="block text-xs text-slate-400 mb-1">المبلغ (د.ع)</label>
+                    <input id="dieselAmount" type="text" inputmode="decimal" placeholder="مثال: 100,000" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-white font-bold outline-none" required>
+                  </div>
+                  <div>
+                    <label class="block text-xs text-slate-400 mb-1">التاريخ</label>
+                    <input id="dieselDate" type="date" dir="ltr" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-white outline-none" required>
+                  </div>
+                </div>
+                <input id="dieselNotes" type="text" placeholder="ملاحظات (كمية اللترات مثلاً)" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-white outline-none">
+                <button type="submit" class="w-full py-3 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-extrabold transition">حفظ</button>
+              </form>
+              <div id="dieselList" class="space-y-2 text-xs pt-3 border-t border-slate-800 max-h-[45vh] overflow-y-auto"></div>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+              <h2 class="text-base font-extrabold text-cyan-400">صرف الوطنية</h2>
+              <form id="nationalForm" class="space-y-3">
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="block text-xs text-slate-400 mb-1">المبلغ (د.ع)</label>
+                    <input id="natAmount" type="text" inputmode="decimal" placeholder="مثال: 75,000" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-white font-bold outline-none" required>
+                  </div>
+                  <div>
+                    <label class="block text-xs text-slate-400 mb-1">التاريخ</label>
+                    <input id="natDate" type="date" dir="ltr" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-white outline-none" required>
+                  </div>
+                </div>
+                <input id="natNotes" type="text" placeholder="ملاحظات" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-white outline-none">
+                <button type="submit" class="w-full py-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold transition">حفظ</button>
+              </form>
+              <div id="nationalList" class="space-y-2 text-xs pt-3 border-t border-slate-800 max-h-[45vh] overflow-y-auto"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. الجرد -->
+        <section id="tab-inventory" class="tab-panel hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3 no-print h-fit">
+              <h2 class="text-lg font-extrabold text-amber-400">فلاتر الجرد المحاسبي</h2>
+
+              <details class="bg-slate-950 border border-slate-800 rounded-xl p-3" open>
+                <summary class="cursor-pointer font-bold text-xs text-slate-200 flex justify-between">
+                  <span>السنوات (2026 إلى 2036)</span>
+                  <span id="yearsSummary" class="text-amber-400">الكل</span>
+                </summary>
+                <div class="mt-3 space-y-2">
+                  <div class="flex gap-2">
+                    <button type="button" id="yearsSelectAll" class="px-2 py-1 text-[11px] rounded bg-slate-800 text-emerald-300">تحديد الكل</button>
+                    <button type="button" id="yearsClearAll" class="px-2 py-1 text-[11px] rounded bg-slate-800 text-rose-300">إلغاء</button>
+                  </div>
+                  <div id="yearsGrid" class="grid grid-cols-4 gap-1.5"></div>
+                </div>
+              </details>
+
+              <details class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+                <summary class="cursor-pointer font-bold text-xs text-slate-200 flex justify-between">
+                  <span>الأشهر (1 إلى 12)</span>
+                  <span id="monthsSummary" class="text-amber-400">الكل</span>
+                </summary>
+                <div class="mt-3 space-y-2">
+                  <div class="flex gap-2">
+                    <button type="button" id="monthsSelectAll" class="px-2 py-1 text-[11px] rounded bg-slate-800 text-emerald-300">تحديد الكل</button>
+                    <button type="button" id="monthsClearAll" class="px-2 py-1 text-[11px] rounded bg-slate-800 text-rose-300">إلغاء</button>
+                  </div>
+                  <div id="monthsGrid" class="grid grid-cols-3 gap-1.5"></div>
+                </div>
+              </details>
+
+              <details class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+                <summary class="cursor-pointer font-bold text-xs text-slate-200 flex justify-between">
+                  <span>الأيام (1 إلى 30)</span>
+                  <span id="daysSummary" class="text-amber-400">الكل</span>
+                </summary>
+                <div class="mt-3 space-y-2">
+                  <div class="flex gap-2">
+                    <button type="button" id="daysSelectAll" class="px-2 py-1 text-[11px] rounded bg-slate-800 text-emerald-300">تحديد الكل</button>
+                    <button type="button" id="daysClearAll" class="px-2 py-1 text-[11px] rounded bg-slate-800 text-rose-300">إلغاء</button>
+                  </div>
+                  <div id="daysGrid" class="grid grid-cols-6 gap-1.5"></div>
+                </div>
+              </details>
+
+              <button type="button" id="renderInvBtn" class="w-full py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-extrabold transition">عرض الجرد</button>
+            </div>
+
+            <div id="inventoryReport" class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4 print-card h-fit">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="text-base font-extrabold text-white">كشف الحساب وقائمة الدخل</h3>
+                  <p id="invPeriodLabel" class="text-xs text-slate-400">كل الفترات</p>
+                </div>
+                <span id="invStatusBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-800 text-slate-300">—</span>
+              </div>
+              <div class="grid grid-cols-3 gap-3 text-center">
+                <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+                  <p class="text-[11px] text-slate-400">إجمالي الوارد</p>
+                  <p id="kpiIncome" class="text-base font-extrabold text-emerald-400 mt-1">0</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+                  <p class="text-[11px] text-slate-400">إجمالي الصرف</p>
+                  <p id="kpiExpenses" class="text-base font-extrabold text-rose-400 mt-1">0</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+                  <p class="text-[11px] text-slate-400">الصافي</p>
+                  <p id="kpiNet" class="text-base font-extrabold text-amber-400 mt-1">0</p>
+                </div>
+              </div>
+              <table class="w-full text-sm border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-700 text-slate-400">
+                    <th class="text-right py-2.5">البند</th>
+                    <th class="text-left py-2.5">المبلغ (د.ع)</th>
+                    <th class="text-left py-2.5">النسبة</th>
+                  </tr>
+                </thead>
+                <tbody id="invTableBody" class="divide-y divide-slate-800/80"></tbody>
+              </table>
+              <div class="grid grid-cols-2 gap-3 no-print pt-2">
+                <button type="button" id="printInvBtn" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition">تصدير PDF</button>
+                <button type="button" id="sendInvTgBtn" class="py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">إرسال للتليجرام</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. السجلات -->
+        <section id="tab-records" class="tab-panel hidden">
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <h2 class="text-base font-extrabold text-white">كل السجلات</h2>
+              <div class="flex flex-wrap items-center gap-2 no-print">
+                <input id="recSearchInput" type="text" placeholder="بحث بالملاحظات أو التاريخ..." class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-1.5 text-xs text-white outline-none w-48">
+                <select id="recCatFilter" class="rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-xs text-white outline-none">
+                  <option value="all">الكل</option>
+                  <option value="وارد">الوارد</option>
+                  <option value="مسواك">المسواك</option>
+                  <option value="صرف الكاز">صرف الكاز</option>
+                  <option value="صرف الوطنية">صرف الوطنية</option>
+                </select>
+                <button type="button" id="printRecBtn" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold">PDF</button>
+                <button type="button" id="sendRecTgBtn" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-bold text-white">تليجرام</button>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm border-collapse min-w-[520px]">
+                <thead>
+                  <tr class="border-b border-slate-700 text-slate-400 text-xs">
+                    <th class="text-right py-2.5 px-2">القسم</th>
+                    <th class="text-right py-2.5 px-2">المبلغ (د.ع)</th>
+                    <th class="text-right py-2.5 px-2">التاريخ</th>
+                    <th class="text-right py-2.5 px-2">ملاحظات</th>
+                  </tr>
+                </thead>
+                <tbody id="allRecordsTableBody" class="divide-y divide-slate-800/80 text-xs"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. الإعدادات -->
+        <section id="tab-settings" class="tab-panel hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+              <h2 class="text-base font-extrabold text-amber-400">إعدادات العملة والأرقام</h2>
+              <label class="flex items-center justify-between text-sm cursor-pointer">
+                <span>تفعيل العملة المزدوجة (دولار + دينار)</span>
+                <input id="dualCurrencyToggle" type="checkbox" class="w-5 h-5 accent-amber-500">
+              </label>
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">سعر الصرف اليوم (لكل 100$ بالدينار)</label>
+                <input id="exchangeRateInput" type="text" inputmode="decimal" placeholder="168,000" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-white font-bold">
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">لغة الأرقام</label>
+                <select id="numeralStyleSelect" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-white">
+                  <option value="en">إنكليزي (1,234)</option>
+                  <option value="ar">عربي (١,٢٣٤)</option>
+                  <option value="auto">تلقائي حسب الكيبورد</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+              <h2 class="text-base font-extrabold text-sky-400">التقارير والنسخ الاحتياطي</h2>
+              <p class="text-xs text-slate-400 leading-relaxed">يتم إرسال التقرير تلقائياً الساعة 12:00 منتصف الليل بتوقيت بغداد عند فتح التطبيق، أو يدوياً عبر الزر أدناه إلى جميع المستلمين الأربعة.</p>
+              <p id="lastAutoSendLabel" class="text-xs text-emerald-400 font-bold">آخر إرسال تلقائي: لا يوجد</p>
+              <button type="button" id="sendFullTgBtn" class="w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm transition">إرسال تقرير شامل للتليجرام</button>
+              <div class="grid grid-cols-2 gap-3">
+                <button type="button" id="downloadBackupBtn" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 text-xs font-bold transition">تحميل نسخة احتياطية</button>
+                <label class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold text-center cursor-pointer transition">
+                  استعادة نسخة
+                  <input id="restoreBackupInput" type="file" accept=".json" class="hidden">
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Inline Delete Confirmation Modal -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl p-5 max-w-xs w-full space-y-4 text-center">
+      <p class="text-sm font-bold text-white">متأكد تريد حذف هذا السجل؟</p>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" id="confirmCancelBtn" class="py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">إلغاء</button>
+        <button type="button" id="confirmOkBtn" class="py-2 rounded-xl bg-red-600 text-white text-xs font-bold">حذف</button>
       </div>
     </div>
-  </header>
-
-  <!-- Tabs Navigation -->
-  <nav class="sticky top-[61px] z-20 bg-slate-950/95 backdrop-blur border-b border-slate-800/80 px-2 py-2 no-print">
-    <div class="max-w-2xl mx-auto flex gap-1.5 overflow-x-auto no-scrollbar">
-      <button type="button" data-tab="income" onclick="switchTab('income')" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-600 text-white">الوارد</button>
-      <button type="button" data-tab="miswak" onclick="switchTab('miswak')" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800">المسواك</button>
-      <button type="button" data-tab="expenses" onclick="switchTab('expenses')" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800">المصاريف</button>
-      <button type="button" data-tab="debts" onclick="switchTab('debts')" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800">الديون</button>
-      <button type="button" data-tab="inventory" onclick="switchTab('inventory')" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800">الجرد</button>
-      <button type="button" data-tab="records" onclick="switchTab('records')" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800">السجلات</button>
-      <button type="button" data-tab="settings" onclick="switchTab('settings')" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800">الإعدادات</button>
-    </div>
-  </nav>
-
-  <!-- Main Content -->
-  <main class="max-w-2xl mx-auto p-4 space-y-4">
-
-    <!-- 1. الوارد -->
-    <section id="tab-income" class="tab-panel space-y-4">
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
-        <h2 class="text-lg font-extrabold text-emerald-400">تسجيل الوارد</h2>
-        <form id="incomeForm" class="space-y-3">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs text-slate-400 mb-1">المبلغ (دينار عراقي)</label>
-              <input id="incAmountIQD" type="text" inputmode="decimal" placeholder="مثال: 250,000" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-white font-bold focus:border-emerald-500 outline-none" required>
-            </div>
-            <div id="incUsdWrap" class="hidden">
-              <label class="block text-xs text-slate-400 mb-1">المبلغ (دولار $)</label>
-              <input id="incAmountUSD" type="text" inputmode="decimal" placeholder="مثال: 100" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-amber-300 font-bold focus:border-amber-500 outline-none">
-            </div>
-          </div>
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">التاريخ</label>
-            <input id="incDate" type="date" dir="ltr" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-white outline-none" required>
-          </div>
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">ملاحظات (اختياري)</label>
-            <textarea id="incNotes" rows="2" placeholder="تفاصيل إضافية..." class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none"></textarea>
-          </div>
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">إرفاق صورة (تُرسل للتليجرام)</label>
-            <input id="incPhoto" type="file" accept="image/*" class="w-full text-xs text-slate-300 file:ml-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-slate-800 file:text-emerald-300">
-          </div>
-          <button type="submit" id="incSubmitBtn" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold">حفظ وإرسال إلى التليجرام</button>
-        </form>
-      </div>
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-        <h3 class="text-sm font-bold text-slate-300 mb-3">سجل الواردات</h3>
-        <div id="incomeList" class="space-y-2 text-sm"></div>
-      </div>
-    </section>
-
-    <!-- 2. المسواك -->
-    <section id="tab-miswak" class="tab-panel hidden space-y-4">
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
-        <h2 class="text-lg font-extrabold text-amber-400">تسجيل المسواك</h2>
-        <form id="miswakForm" class="space-y-3">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs text-slate-400 mb-1">المبلغ (دينار عراقي)</label>
-              <input id="misAmountIQD" type="text" inputmode="decimal" placeholder="مثال: 50,000" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-white font-bold focus:border-amber-500 outline-none" required>
-            </div>
-            <div id="misUsdWrap" class="hidden">
-              <label class="block text-xs text-slate-400 mb-1">المبلغ (دولار $)</label>
-              <input id="misAmountUSD" type="text" inputmode="decimal" placeholder="مثال: 30" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-amber-300 font-bold focus:border-amber-500 outline-none">
-            </div>
-          </div>
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">التاريخ</label>
-            <input id="misDate" type="date" dir="ltr" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-white outline-none" required>
-          </div>
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">ملاحظات</label>
-            <textarea id="misNotes" rows="2" placeholder="شنو تم شراؤه..." class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none"></textarea>
-          </div>
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">إرفاق صورة فاتورة (تُرسل للتليجرام)</label>
-            <input id="misPhoto" type="file" accept="image/*" class="w-full text-xs text-slate-300 file:ml-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-slate-800 file:text-amber-300">
-          </div>
-          <button type="submit" id="misSubmitBtn" class="w-full py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-extrabold">حفظ وإرسال إلى التليجرام</button>
-        </form>
-      </div>
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-        <h3 class="text-sm font-bold text-slate-300 mb-3">سجل المسواك</h3>
-        <div id="miswakList" class="space-y-2 text-sm"></div>
-      </div>
-    </section>
-
-    <!-- 3. المصاريف -->
-    <section id="tab-expenses" class="tab-panel hidden space-y-4">
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-2">
-        <h2 class="text-base font-extrabold text-sky-400">الإيجار الشهري (يُقسم يومياً للجرد)</h2>
-        <div class="flex gap-2">
-          <input id="monthlyRentInput" type="text" inputmode="decimal" placeholder="مبلغ الإيجار الشهري" class="flex-1 rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white font-bold outline-none">
-          <button type="button" onclick="saveMonthlyRent()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">حفظ</button>
-        </div>
-        <p id="dailyRentHint" class="text-xs text-slate-400">الحصة اليومية: 0 د.ع</p>
-      </div>
-
-      <!-- التأجير / المؤجرين -->
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
-        <h3 class="text-sm font-extrabold text-indigo-400">التأجير (المؤجرين)</h3>
-        <form id="landlordForm" class="space-y-2">
-          <input id="llName" type="text" placeholder="اسم المؤجر" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
-          <div class="grid grid-cols-2 gap-2">
-            <input id="llAmount" type="text" inputmode="decimal" placeholder="مبلغ الإيجار" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
-            <input id="llDate" type="date" dir="ltr" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
-          </div>
-          <input id="llPhoto" type="file" accept="image/*" class="w-full text-xs text-slate-400">
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">إضافة مؤجر</button>
-        </form>
-        <div id="landlordList" class="space-y-2 text-xs"></div>
-      </div>
-
-      <!-- الكاز -->
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
-        <h3 class="text-sm font-extrabold text-orange-400">الكاز (المولدة)</h3>
-        <form id="dieselForm" class="space-y-2">
-          <div class="grid grid-cols-2 gap-2">
-            <input id="dieselAmount" type="text" inputmode="decimal" placeholder="المبلغ (د.ع)" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
-            <input id="dieselDate" type="date" dir="ltr" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
-          </div>
-          <input id="dieselNotes" type="text" placeholder="ملاحظات (كمية اللترات مثلاً)" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none">
-          <input id="dieselPhoto" type="file" accept="image/*" class="w-full text-xs text-slate-400">
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-orange-600 text-white text-xs font-bold">إضافة كاز</button>
-        </form>
-        <div id="dieselList" class="space-y-2 text-xs"></div>
-      </div>
-
-      <!-- الوطنية -->
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
-        <h3 class="text-sm font-extrabold text-cyan-400">مصاريف الوطنية</h3>
-        <form id="nationalForm" class="space-y-2">
-          <div class="grid grid-cols-2 gap-2">
-            <input id="natAmount" type="text" inputmode="decimal" placeholder="المبلغ (د.ع)" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
-            <input id="natDate" type="date" dir="ltr" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
-          </div>
-          <input id="natNotes" type="text" placeholder="ملاحظات" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none">
-          <input id="natPhoto" type="file" accept="image/*" class="w-full text-xs text-slate-400">
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-cyan-600 text-white text-xs font-bold">إضافة وطنية</button>
-        </form>
-        <div id="nationalList" class="space-y-2 text-xs"></div>
-      </div>
-
-      <!-- رواتب الموظفين -->
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
-        <h3 class="text-sm font-extrabold text-rose-400">رواتب الموظفين</h3>
-        <form id="salaryForm" class="space-y-2">
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="selectSalaryPeriod('من يوم 1 إلى 15')" data-sal-p="من يوم 1 إلى 15" class="sal-p-btn py-2 rounded-xl text-xs font-bold bg-rose-600 text-white">من يوم 1 إلى 15</button>
-            <button type="button" onclick="selectSalaryPeriod('من يوم 15 إلى 1')" data-sal-p="من يوم 15 إلى 1" class="sal-p-btn py-2 rounded-xl text-xs font-bold bg-slate-950 border border-slate-700 text-slate-300">من يوم 15 إلى 1</button>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <input id="salAmount" type="text" inputmode="decimal" placeholder="المبلغ (د.ع)" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
-            <input id="salDate" type="date" dir="ltr" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
-          </div>
-          <input id="salNotes" type="text" placeholder="ملاحظات (اختياري)" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none">
-          <input id="salPhoto" type="file" accept="image/*" class="w-full text-xs text-slate-400">
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold">إضافة رواتب</button>
-        </form>
-        <div id="salaryList" class="space-y-2 text-xs"></div>
-      </div>
-
-      <!-- المصاريف الإضافية -->
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
-        <h3 class="text-sm font-extrabold text-purple-400">المصاريف الإضافية</h3>
-        <form id="extraForm" class="space-y-2">
-          <div class="grid grid-cols-2 gap-2">
-            <input id="extraAmount" type="text" inputmode="decimal" placeholder="المبلغ (د.ع)" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
-            <input id="extraDate" type="date" dir="ltr" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none" required>
-          </div>
-          <input id="extraNotes" type="text" placeholder="تفاصيل المصروف" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none">
-          <input id="extraPhoto" type="file" accept="image/*" class="w-full text-xs text-slate-400">
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-purple-600 text-white text-xs font-bold">إضافة مصروف إضافي</button>
-        </form>
-        <div id="extraList" class="space-y-2 text-xs"></div>
-      </div>
-    </section>
-
-    <!-- 4. الديون -->
-    <section id="tab-debts" class="tab-panel hidden space-y-4">
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
-        <h2 class="text-lg font-extrabold text-red-400">دين على المجمع</h2>
-        <form id="debtForm" class="space-y-2.5">
-          <input id="debtName" type="text" placeholder="اسم الشخص / الجهة" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-white outline-none" required>
-          <div class="grid grid-cols-2 gap-2">
-            <input id="debtAmount" type="text" inputmode="decimal" placeholder="المبلغ (د.ع)" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-white font-bold outline-none" required>
-            <input id="debtDue" type="date" dir="ltr" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-white outline-none" required>
-          </div>
-          <textarea id="debtNotes" rows="2" placeholder="ملاحظات" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none"></textarea>
-          <input id="debtPhoto" type="file" accept="image/*" class="w-full text-xs text-slate-400">
-          <button type="submit" class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-extrabold">إضافة دين</button>
-        </form>
-      </div>
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-        <h3 class="text-sm font-bold text-slate-300 mb-3">قائمة الديون (مرتبة حسب الأولوية)</h3>
-        <div id="debtsList" class="space-y-2 text-xs"></div>
-      </div>
-    </section>
-
-    <!-- 5. الجرد -->
-    <section id="tab-inventory" class="tab-panel hidden space-y-4">
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3 no-print">
-        <h2 class="text-lg font-extrabold text-amber-400">الجرد المحاسبي</h2>
-
-        <details class="bg-slate-950 border border-slate-800 rounded-xl p-3">
-          <summary class="cursor-pointer font-bold text-xs text-slate-200 flex justify-between">
-            <span>السنوات (2026 إلى 2036)</span>
-            <span id="yearsSummary" class="text-amber-400">الكل</span>
-          </summary>
-          <div class="mt-3 space-y-2">
-            <div class="flex gap-2">
-              <button type="button" onclick="toggleAllFilter('years', true)" class="px-2 py-1 text-[11px] rounded bg-slate-800 text-emerald-300">تحديد الكل</button>
-              <button type="button" onclick="toggleAllFilter('years', false)" class="px-2 py-1 text-[11px] rounded bg-slate-800 text-rose-300">إلغاء</button>
-            </div>
-            <div id="yearsGrid" class="grid grid-cols-4 gap-1.5"></div>
-          </div>
-        </details>
-
-        <details class="bg-slate-950 border border-slate-800 rounded-xl p-3">
-          <summary class="cursor-pointer font-bold text-xs text-slate-200 flex justify-between">
-            <span>الأشهر (1 إلى 12)</span>
-            <span id="monthsSummary" class="text-amber-400">الكل</span>
-          </summary>
-          <div class="mt-3 space-y-2">
-            <div class="flex gap-2">
-              <button type="button" onclick="toggleAllFilter('months', true)" class="px-2 py-1 text-[11px] rounded bg-slate-800 text-emerald-300">تحديد الكل</button>
-              <button type="button" onclick="toggleAllFilter('months', false)" class="px-2 py-1 text-[11px] rounded bg-slate-800 text-rose-300">إلغاء</button>
-            </div>
-            <div id="monthsGrid" class="grid grid-cols-3 gap-1.5"></div>
-          </div>
-        </details>
-
-        <details class="bg-slate-950 border border-slate-800 rounded-xl p-3">
-          <summary class="cursor-pointer font-bold text-xs text-slate-200 flex justify-between">
-            <span>الأيام (1 إلى 30)</span>
-            <span id="daysSummary" class="text-amber-400">الكل</span>
-          </summary>
-          <div class="mt-3 space-y-2">
-            <div class="flex gap-2">
-              <button type="button" onclick="toggleAllFilter('days', true)" class="px-2 py-1 text-[11px] rounded bg-slate-800 text-emerald-300">تحديد الكل</button>
-              <button type="button" onclick="toggleAllFilter('days', false)" class="px-2 py-1 text-[11px] rounded bg-slate-800 text-rose-300">إلغاء</button>
-            </div>
-            <div id="daysGrid" class="grid grid-cols-6 gap-1.5"></div>
-          </div>
-        </details>
-
-        <button type="button" onclick="renderInventory()" class="w-full py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-extrabold">عرض الجرد</button>
-      </div>
-
-      <div id="inventoryReport" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-4 print-card">
-        <div class="flex items-center justify-between">
-          <div>
-            <h3 class="text-sm font-extrabold text-white">كشف الحساب وقائمة الدخل</h3>
-            <p id="invPeriodLabel" class="text-[11px] text-slate-400">كل الفترات</p>
-          </div>
-          <span id="invStatusBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-800 text-slate-300">—</span>
-        </div>
-        <div class="grid grid-cols-3 gap-2 text-center">
-          <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
-            <p class="text-[10px] text-slate-400">إجمالي الوارد</p>
-            <p id="kpiIncome" class="text-sm font-extrabold text-emerald-400 mt-1">0</p>
-          </div>
-          <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
-            <p class="text-[10px] text-slate-400">إجمالي المصاريف</p>
-            <p id="kpiExpenses" class="text-sm font-extrabold text-rose-400 mt-1">0</p>
-          </div>
-          <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
-            <p class="text-[10px] text-slate-400">الصافي</p>
-            <p id="kpiNet" class="text-sm font-extrabold text-amber-400 mt-1">0</p>
-          </div>
-        </div>
-        <table class="w-full text-xs border-collapse">
-          <thead>
-            <tr class="border-b border-slate-700 text-slate-400">
-              <th class="text-right py-2">البند</th>
-              <th class="text-left py-2">المبلغ (د.ع)</th>
-              <th class="text-left py-2">النسبة</th>
-            </tr>
-          </thead>
-          <tbody id="invTableBody" class="divide-y divide-slate-800/80"></tbody>
-        </table>
-        <div class="p-3 rounded-xl bg-slate-950 border border-red-900/40 flex justify-between items-center text-xs">
-          <span class="text-red-300 font-bold">الديون المستحقة غير المسددة:</span>
-          <span id="invPendingDebts" class="font-extrabold text-red-400">0 د.ع</span>
-        </div>
-        <div class="grid grid-cols-2 gap-2 no-print">
-          <button type="button" onclick="window.print()" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">تصدير PDF</button>
-          <button type="button" onclick="sendInventoryToTelegram()" class="py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">إرسال للتليجرام</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. السجلات -->
-    <section id="tab-records" class="tab-panel hidden space-y-4">
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="text-base font-extrabold text-white">كل السجلات</h2>
-          <div class="flex gap-1.5">
-            <button type="button" onclick="window.print()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-[11px] font-bold">PDF</button>
-            <button type="button" onclick="sendFullReportToTelegram()" class="px-2.5 py-1.5 rounded-lg bg-sky-600 text-[11px] font-bold text-white">تليجرام</button>
-          </div>
-        </div>
-        <div id="allRecordsList" class="space-y-2 text-xs"></div>
-      </div>
-    </section>
-
-    <!-- 7. الإعدادات -->
-    <section id="tab-settings" class="tab-panel hidden space-y-4">
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
-        <h2 class="text-base font-extrabold text-amber-400">إعدادات العملة والأرقام</h2>
-        <label class="flex items-center justify-between text-sm">
-          <span>تفعيل العملة المزدوجة (دولار + دينار)</span>
-          <input id="dualCurrencyToggle" type="checkbox" onchange="saveSettings()" class="w-5 h-5 accent-amber-500">
-        </label>
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">سعر الصرف اليوم (لكل 100$ بالدينار)</label>
-          <input id="exchangeRateInput" type="text" inputmode="decimal" placeholder="168,000" onchange="saveSettings()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white font-bold">
-        </div>
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">لغة الأرقام</label>
-          <select id="numeralStyleSelect" onchange="saveSettings()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white">
-            <option value="en">إنكليزي (1,234)</option>
-            <option value="ar">عربي (١,٢٣٤)</option>
-            <option value="auto">تلقائي حسب الكيبورد</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
-        <h2 class="text-base font-extrabold text-sky-400">التقارير والنسخ الاحتياطي</h2>
-        <button type="button" onclick="sendFullReportToTelegram()" class="w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm">إرسال تقرير شامل للتليجرام</button>
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" onclick="downloadBackupJSON()" class="py-2.5 rounded-xl bg-slate-800 text-emerald-300 text-xs font-bold">تحميل نسخة احتياطية</button>
-          <label class="py-2.5 rounded-xl bg-slate-800 text-amber-300 text-xs font-bold text-center cursor-pointer">
-            استعادة نسخة
-            <input type="file" accept=".json" onchange="restoreBackupJSON(event)" class="hidden">
-          </label>
-        </div>
-      </div>
-
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
-        <h2 class="text-base font-extrabold text-rose-400">الحماية وكلمة المرور (PIN: 668762 للتعديل)</h2>
-        <button type="button" onclick="configurePassword()" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">إضافة / تغيير / إيقاف كلمة المرور</button>
-      </div>
-    </section>
-
-  </main>
+  </div>
 
   <!-- Toast -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-600 text-white text-xs font-bold shadow-xl"></div>
@@ -405,25 +430,18 @@
       ]
     };
 
-    const MASTER_PIN = '668762';
-    const STORAGE_KEY = 'alkoukh_finance_data_v1';
+    const STORAGE_KEY = 'alkoukh_finance_data_v2';
+    const LAST_AUTO_KEY = 'alkoukh_last_auto_send_date';
 
     const defaultData = {
       income: [],
       miswak: [],
-      landlords: [],
       diesel: [],
       national: [],
-      salaries: [],
-      extra: [],
-      debts: [],
-      monthlyRent: 0,
       settings: {
         dualCurrency: false,
         exchangeRate: 168000,
-        numeralStyle: 'en',
-        passwordHash: '',
-        lockedTabs: []
+        numeralStyle: 'en'
       }
     };
 
@@ -436,18 +454,22 @@
     let db = (() => {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? { ...cloneDefault(), ...JSON.parse(raw) } : cloneDefault();
+        if (!raw) return cloneDefault();
+        const parsed = JSON.parse(raw);
+        return {
+          income: Array.isArray(parsed.income) ? parsed.income : [],
+          miswak: Array.isArray(parsed.miswak) ? parsed.miswak : [],
+          diesel: Array.isArray(parsed.diesel) ? parsed.diesel : [],
+          national: Array.isArray(parsed.national) ? parsed.national : [],
+          settings: { ...cloneDefault().settings, ...(parsed.settings || {}) }
+        };
       } catch {
         return cloneDefault();
       }
     })();
 
-    let selectedSalaryPeriod = 'من يوم 1 إلى 15';
-    let filterState = {
-      years: new Set(),
-      months: new Set(),
-      days: new Set()
-    };
+    let filterState = { years: new Set(), months: new Set(), days: new Set() };
+    let pendingDelete = null;
 
     function saveDB() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
@@ -455,9 +477,11 @@
 
     function showToast(msg) {
       const t = document.getElementById('toast');
+      if (!t) return;
       t.textContent = msg;
       t.classList.remove('hidden');
-      setTimeout(() => t.classList.add('hidden'), 2600);
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.add('hidden'), 2600);
     }
 
     function parseNum(str) {
@@ -478,6 +502,21 @@
       return new Date().toISOString().slice(0, 10);
     }
 
+    function getArabicDayName(dateStr) {
+      if (!dateStr) return '—';
+      const parts = dateStr.split('-').map(Number);
+      if (parts.length !== 3) return '—';
+      const dt = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+      const days = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+      return days[dt.getUTCDay()] || '—';
+    }
+
+    function updateIncomeDayBadge() {
+      const el = document.getElementById('incDate');
+      const badge = document.getElementById('incDayNameBadge');
+      if (el && badge) badge.textContent = getArabicDayName(el.value);
+    }
+
     function bindCommaFormat(id) {
       const el = document.getElementById(id);
       if (!el) return;
@@ -489,26 +528,26 @@
       });
     }
 
-    async function sendTelegram(text, fileInputId = null) {
-      if (!TELEGRAM_CONFIG.botToken || !TELEGRAM_CONFIG.recipients.length) return;
-      const fileEl = fileInputId ? document.getElementById(fileInputId) : null;
-      const file = fileEl && fileEl.files && fileEl.files[0];
+    function updateTopKPIs() {
+      const inc = db.income.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const mis = db.miswak.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const elec = db.diesel.reduce((s, r) => s + (Number(r.amount) || 0), 0) + db.national.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const net = inc - (mis + elec);
+      document.getElementById('topKpiIncome').textContent = `${fmtIQD(inc)} د.ع`;
+      document.getElementById('topKpiMiswak').textContent = `${fmtIQD(mis)} د.ع`;
+      document.getElementById('topKpiElec').textContent = `${fmtIQD(elec)} د.ع`;
+      document.getElementById('topKpiNet').textContent = `${fmtIQD(net)} د.ع`;
+    }
 
+    async function sendTelegram(text) {
+      if (!TELEGRAM_CONFIG.botToken || !TELEGRAM_CONFIG.recipients.length) return;
       for (const chatId of TELEGRAM_CONFIG.recipients) {
         try {
-          if (file) {
-            const fd = new FormData();
-            fd.append('chat_id', chatId);
-            fd.append('photo', file);
-            fd.append('caption', text);
-            await fetch(`https://api.telegram.org/bot${TELEGRAM_CONFIG.botToken}/sendPhoto`, { method: 'POST', body: fd });
-          } else {
-            await fetch(`https://api.telegram.org/bot${TELEGRAM_CONFIG.botToken}/sendMessage`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ chat_id: chatId, text })
-            });
-          }
+          await fetch(`https://api.telegram.org/bot${TELEGRAM_CONFIG.botToken}/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chat_id: chatId, text })
+          });
         } catch (e) { console.error(e); }
       }
     }
@@ -521,25 +560,22 @@
       document.querySelectorAll('.tab-btn').forEach(b => {
         const active = b.dataset.tab === tab;
         b.className = active
-          ? 'tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-600 text-white'
-          : 'tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800';
+          ? 'tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold bg-amber-600 text-white transition'
+          : 'tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-slate-300 hover:bg-slate-800 transition';
+      });
+
+      document.querySelectorAll('.tab-btn-mob').forEach(b => {
+        const active = b.dataset.tab === tab;
+        b.className = active
+          ? 'tab-btn-mob shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-600 text-white'
+          : 'tab-btn-mob shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-800';
       });
 
       if (tab === 'inventory') renderInventory();
       if (tab === 'records') renderAllRecords();
     }
 
-    function selectSalaryPeriod(p) {
-      selectedSalaryPeriod = p;
-      document.querySelectorAll('.sal-p-btn').forEach(btn => {
-        const active = btn.dataset.salP === p;
-        btn.className = active
-          ? 'sal-p-btn py-2 rounded-xl text-xs font-bold bg-rose-600 text-white'
-          : 'sal-p-btn py-2 rounded-xl text-xs font-bold bg-slate-950 border border-slate-700 text-slate-300';
-      });
-    }
-
-    function renderSimpleList(key, containerId, labelColor = 'text-white') {
+    function renderSimpleList(key, containerId, labelColor = 'text-white', showDayName = false) {
       const box = document.getElementById(containerId);
       if (!box) return;
       const arr = db[key] || [];
@@ -547,84 +583,62 @@
         box.innerHTML = '<p class="text-slate-500 text-xs">لا توجد سجلات بعد</p>';
         return;
       }
-      box.innerHTML = arr.map((r, i) => `
-        <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-2">
-          <div>
-            <p class="font-bold ${labelColor}">${fmtIQD(r.amount)} د.ع ${r.title ? '• ' + r.title : ''}</p>
-            <p class="text-[11px] text-slate-400">${r.date} ${r.notes ? '— ' + r.notes : ''}</p>
+      box.innerHTML = arr.map((r, i) => {
+        const dayPrefix = showDayName ? `${getArabicDayName(r.date)} ` : '';
+        return `
+          <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-2">
+            <div>
+              <p class="font-bold ${labelColor}">${fmtIQD(r.amount)} د.ع</p>
+              <p class="text-[11px] text-slate-400">${dayPrefix}${r.date}${r.notes ? ' — ' + r.notes : ''}</p>
+            </div>
+            <button type="button" data-del-key="${key}" data-del-idx="${i}" class="del-btn px-2.5 py-1 rounded-lg bg-red-900/40 hover:bg-red-900/60 text-red-300 text-[11px] transition">حذف</button>
           </div>
-          <button type="button" onclick="deleteRecord('${key}', ${i})" class="px-2 py-1 rounded-lg bg-red-900/40 text-red-300 text-[11px]">حذف</button>
-        </div>
-      `).join('');
-    }
+        `;
+      }).join('');
 
-    function deleteRecord(key, idx) {
-      if (!confirm('متأكد تريد حذف هذا السجل؟')) return;
-      db[key].splice(idx, 1);
-      saveDB();
-      renderAll();
-      showToast('تم الحذف');
-    }
-
-    function moveDebt(idx, dir) {
-      const n = idx + dir;
-      if (n < 0 || n >= db.debts.length) return;
-      [db.debts[idx], db.debts[n]] = [db.debts[n], db.debts[idx]];
-      saveDB();
-      renderDebts();
-    }
-
-    function toggleDebtPaid(idx) {
-      db.debts[idx].paid = !db.debts[idx].paid;
-      saveDB();
-      renderDebts();
-    }
-
-    function renderDebts() {
-      const box = document.getElementById('debtsList');
-      if (!db.debts.length) {
-        box.innerHTML = '<p class="text-slate-500">لا توجد ديون مسجلة</p>';
-        return;
-      }
-      box.innerHTML = db.debts.map((d, i) => `
-        <div class="p-3 rounded-xl bg-slate-950 border ${d.paid ? 'border-emerald-800/50 opacity-60' : 'border-red-900/40'} flex items-center justify-between gap-2">
-          <div>
-            <p class="font-bold text-white">${d.name} — ${fmtIQD(d.amount)} د.ع</p>
-            <p class="text-[11px] text-slate-400">التسديد: ${d.due} ${d.notes ? '• ' + d.notes : ''}</p>
-          </div>
-          <div class="flex items-center gap-1">
-            <button type="button" onclick="moveDebt(${i}, -1)" class="px-1.5 py-1 rounded bg-slate-800">⬆️</button>
-            <button type="button" onclick="moveDebt(${i}, 1)" class="px-1.5 py-1 rounded bg-slate-800">⬇️</button>
-            <button type="button" onclick="toggleDebtPaid(${i})" class="px-2 py-1 rounded ${d.paid ? 'bg-slate-700' : 'bg-emerald-700'} text-white">${d.paid ? 'تراجع' : 'تسديد'}</button>
-            <button type="button" onclick="deleteRecord('debts', ${i})" class="px-2 py-1 rounded bg-red-900/50 text-red-300">✕</button>
-          </div>
-        </div>
-      `).join('');
+      box.querySelectorAll('.del-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          pendingDelete = { key: btn.dataset.delKey, idx: Number(btn.dataset.delIdx) };
+          const modal = document.getElementById('confirmModal');
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        });
+      });
     }
 
     function renderAllRecords() {
-      const all = [
-        ...db.income.map(r => ({ ...r, cat: 'وارد', col: 'text-emerald-400' })),
-        ...db.miswak.map(r => ({ ...r, cat: 'مسواك', col: 'text-amber-400' })),
-        ...db.landlords.map(r => ({ ...r, cat: 'تأجير', col: 'text-indigo-400' })),
-        ...db.diesel.map(r => ({ ...r, cat: 'كاز', col: 'text-orange-400' })),
-        ...db.national.map(r => ({ ...r, cat: 'وطنية', col: 'text-cyan-400' })),
-        ...db.salaries.map(r => ({ ...r, cat: 'رواتب', col: 'text-rose-400' })),
-        ...db.extra.map(r => ({ ...r, cat: 'إضافية', col: 'text-purple-400' }))
+      const q = (document.getElementById('recSearchInput')?.value || '').trim().toLowerCase();
+      const catF = document.getElementById('recCatFilter')?.value || 'all';
+
+      let all = [
+        ...db.income.map(r => ({ ...r, cat: 'وارد', col: 'text-emerald-400', showDay: true })),
+        ...db.miswak.map(r => ({ ...r, cat: 'مسواك', col: 'text-amber-400', showDay: false })),
+        ...db.diesel.map(r => ({ ...r, cat: 'صرف الكاز', col: 'text-orange-400', showDay: false })),
+        ...db.national.map(r => ({ ...r, cat: 'صرف الوطنية', col: 'text-cyan-400', showDay: false }))
       ].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
-      const box = document.getElementById('allRecordsList');
+      if (catF !== 'all') all = all.filter(r => r.cat === catF);
+      if (q) {
+        all = all.filter(r =>
+          (r.date || '').toLowerCase().includes(q) ||
+          (r.notes || '').toLowerCase().includes(q) ||
+          (r.cat || '').toLowerCase().includes(q)
+        );
+      }
+
+      const tbody = document.getElementById('allRecordsTableBody');
+      if (!tbody) return;
       if (!all.length) {
-        box.innerHTML = '<p class="text-slate-500">لا توجد سجلات</p>';
+        tbody.innerHTML = '<tr><td colspan="4" class="text-center py-6 text-slate-500">لا توجد سجلات مطابقة</td></tr>';
         return;
       }
-      box.innerHTML = all.map(r => `
-        <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex justify-between">
-          <div>
-            <span class="font-bold ${r.col}">[${r.cat}]</span> ${fmtIQD(r.amount)} د.ع
-            <p class="text-[11px] text-slate-400">${r.date} ${r.title ? '• ' + r.title : ''} ${r.notes ? '— ' + r.notes : ''}</p>
-          </div>
-        </div>
+      tbody.innerHTML = all.map(r => `
+        <tr class="hover:bg-slate-800/40">
+          <td class="py-2.5 px-2 font-bold ${r.col}">${r.cat}</td>
+          <td class="py-2.5 px-2 font-bold text-white">${fmtIQD(r.amount)}</td>
+          <td class="py-2.5 px-2 text-slate-300">${r.showDay ? getArabicDayName(r.date) + ' ' : ''}${r.date}</td>
+          <td class="py-2.5 px-2 text-slate-400">${r.notes || '—'}</td>
+        </tr>
       `).join('');
     }
 
@@ -640,17 +654,17 @@
         btn.textContent = y;
         btn.dataset.val = y;
         btn.className = 'flt-years py-1.5 rounded-lg text-[11px] font-bold bg-slate-900 border border-slate-800 text-slate-300';
-        btn.onclick = () => toggleFilterItem('years', String(y), btn);
+        btn.addEventListener('click', () => toggleFilterItem('years', String(y), btn));
         yGrid.appendChild(btn);
       }
       monthNames.forEach((name, i) => {
         const m = String(i + 1).padStart(2, '0');
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.textContent = `${i+1} ${name}`;
+        btn.textContent = `${i + 1} ${name}`;
         btn.dataset.val = m;
         btn.className = 'flt-months py-1.5 rounded-lg text-[11px] font-bold bg-slate-900 border border-slate-800 text-slate-300';
-        btn.onclick = () => toggleFilterItem('months', m, btn);
+        btn.addEventListener('click', () => toggleFilterItem('months', m, btn));
         mGrid.appendChild(btn);
       });
       for (let d = 1; d <= 30; d++) {
@@ -660,7 +674,7 @@
         btn.textContent = d;
         btn.dataset.val = ds;
         btn.className = 'flt-days py-1.5 rounded-lg text-[11px] font-bold bg-slate-900 border border-slate-800 text-slate-300';
-        btn.onclick = () => toggleFilterItem('days', ds, btn);
+        btn.addEventListener('click', () => toggleFilterItem('days', ds, btn));
         dGrid.appendChild(btn);
       }
     }
@@ -715,22 +729,14 @@
     function renderInventory() {
       const inc = sumFiltered(db.income);
       const mis = sumFiltered(db.miswak);
-      const ll = sumFiltered(db.landlords);
       const diesel = sumFiltered(db.diesel);
       const nat = sumFiltered(db.national);
-      const sal = sumFiltered(db.salaries);
-      const extra = sumFiltered(db.extra);
-      const monthsCount = filterState.months.size || 1;
-      const rentEst = (Number(db.monthlyRent) || 0) * monthsCount * (filterState.years.size || 1);
-
-      const totalExp = mis + ll + diesel + nat + sal + extra + rentEst;
+      const totalExp = mis + diesel + nat;
       const net = inc - totalExp;
-      const pendingDebts = db.debts.filter(d => !d.paid).reduce((s, d) => s + (Number(d.amount) || 0), 0);
 
       document.getElementById('kpiIncome').textContent = fmtIQD(inc);
       document.getElementById('kpiExpenses').textContent = fmtIQD(totalExp);
       document.getElementById('kpiNet').textContent = fmtIQD(net);
-      document.getElementById('invPendingDebts').textContent = `${fmtIQD(pendingDebts)} د.ع`;
 
       const badge = document.getElementById('invStatusBadge');
       if (net > 0) { badge.textContent = 'رابح'; badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-900/60 text-emerald-300'; }
@@ -740,41 +746,60 @@
       const rows = [
         ['الواردات', inc],
         ['المسواك', mis],
-        ['حصة الإيجار المحسوبة', rentEst],
-        ['التأجير (المؤجرين)', ll],
-        ['الكاز (المولدة)', diesel],
-        ['الوطنية', nat],
-        ['رواتب الموظفين', sal],
-        ['المصاريف الإضافية', extra]
+        ['صرف الكاز (المولدة)', diesel],
+        ['صرف الوطنية', nat]
       ];
-
       document.getElementById('invTableBody').innerHTML = rows.map(([name, val]) => {
         const pct = inc > 0 ? ((val / inc) * 100).toFixed(1) + '%' : '—';
-        return `<tr><td class="py-2 font-bold">${name}</td><td class="text-left py-2">${fmtIQD(val)}</td><td class="text-left py-2 text-slate-400">${pct}</td></tr>`;
+        return `<tr><td class="py-2.5 font-bold">${name}</td><td class="text-left py-2.5">${fmtIQD(val)}</td><td class="text-left py-2.5 text-slate-400">${pct}</td></tr>`;
       }).join('');
     }
 
-    function sendInventoryToTelegram() {
-      const text = `📊 جرد حسابات الكوخ\nالوارد: ${document.getElementById('kpiIncome').textContent} د.ع\nالمصاريف: ${document.getElementById('kpiExpenses').textContent} د.ع\nالصافي: ${document.getElementById('kpiNet').textContent} د.ع\nالديون المستحقة: ${document.getElementById('invPendingDebts').textContent}`;
-      sendTelegram(text);
-      showToast('تم إرسال الجرد إلى التليجرام');
+    function buildFullReportText() {
+      const inc = db.income.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const mis = db.miswak.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const diesel = db.diesel.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const nat = db.national.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const totalExp = mis + diesel + nat;
+      return `📋 تقرير شامل - حسابات الكوخ
+إجمالي الوارد: ${fmtIQD(inc)} د.ع
+المسواك: ${fmtIQD(mis)} د.ع
+صرف الكاز (المولدة): ${fmtIQD(diesel)} د.ع
+صرف الوطنية: ${fmtIQD(nat)} د.ع
+إجمالي الصرف: ${fmtIQD(totalExp)} د.ع
+الصافي الكلي: ${fmtIQD(inc - totalExp)} د.ع`;
     }
 
-    function sendFullReportToTelegram() {
-      const inc = db.income.reduce((s, r) => s + r.amount, 0);
-      const mis = db.miswak.reduce((s, r) => s + r.amount, 0);
-      const exp = db.landlords.reduce((s,r)=>s+r.amount,0) + db.diesel.reduce((s,r)=>s+r.amount,0) + db.national.reduce((s,r)=>s+r.amount,0) + db.salaries.reduce((s,r)=>s+r.amount,0) + db.extra.reduce((s,r)=>s+r.amount,0);
-      const debts = db.debts.filter(d => !d.paid).reduce((s, d) => s + d.amount, 0);
-      const msg = `📋 تقرير شامل - حسابات الكوخ\nإجمالي الوارد: ${fmtIQD(inc)} د.ع\nالمسواك: ${fmtIQD(mis)} د.ع\nالمصاريف: ${fmtIQD(exp)} د.ع\nالديون غير المسددة: ${fmtIQD(debts)} د.ع\nالصافي الكلي: ${fmtIQD(inc - mis - exp)} د.ع`;
-      sendTelegram(msg);
-      showToast('تم إرسال التقرير الشامل للتليجرام');
-    }
+    function checkMidnightBaghdadSend() {
+      const now = new Date();
+      const baghdadParts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Baghdad',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).formatToParts(now);
 
-    function saveMonthlyRent() {
-      db.monthlyRent = parseNum(document.getElementById('monthlyRentInput').value);
-      saveDB();
-      document.getElementById('dailyRentHint').textContent = `الحصة اليومية: ${fmtIQD(db.monthlyRent / 30)} د.ع`;
-      showToast('تم حفظ الإيجار الشهري');
+      const getPart = t => (baghdadParts.find(p => p.type === t) || {}).value || '';
+      const dateKey = `${getPart('year')}-${getPart('month')}-${getPart('day')}`;
+      const hour = getPart('hour');
+      const minute = getPart('minute');
+
+      const clockEl = document.getElementById('baghdadClock');
+      if (clockEl) clockEl.textContent = `${hour}:${minute}`;
+
+      const lastSent = localStorage.getItem(LAST_AUTO_KEY);
+      const lbl = document.getElementById('lastAutoSendLabel');
+      if (lbl && lastSent) lbl.textContent = `آخر إرسال تلقائي: ${lastSent}`;
+
+      if ((hour === '00' || hour === '24') && minute === '00' && lastSent !== dateKey) {
+        sendTelegram(buildFullReportText());
+        localStorage.setItem(LAST_AUTO_KEY, dateKey);
+        if (lbl) lbl.textContent = `آخر إرسال تلقائي: ${dateKey}`;
+        showToast('تم الإرسال التلقائي لتقرير 12 ليلاً');
+      }
     }
 
     function saveSettings() {
@@ -790,190 +815,202 @@
       document.getElementById('dualCurrencyToggle').checked = !!db.settings.dualCurrency;
       document.getElementById('exchangeRateInput').value = fmtIQD(db.settings.exchangeRate);
       document.getElementById('numeralStyleSelect').value = db.settings.numeralStyle || 'en';
-      document.getElementById('monthlyRentInput').value = db.monthlyRent ? fmtIQD(db.monthlyRent) : '';
-      document.getElementById('dailyRentHint').textContent = `الحصة اليومية: ${fmtIQD((db.monthlyRent || 0) / 30)} د.ع`;
       ['incUsdWrap', 'misUsdWrap'].forEach(id => {
         document.getElementById(id).classList.toggle('hidden', !db.settings.dualCurrency);
       });
       const badge = document.getElementById('headerRateBadge');
+      const sBadge = document.getElementById('sidebarRateBadge');
       if (db.settings.dualCurrency) {
-        badge.textContent = `100$ = ${fmtIQD(db.settings.exchangeRate)}`;
+        const txt = `100$ = ${fmtIQD(db.settings.exchangeRate)} د.ع`;
+        badge.textContent = txt;
         badge.classList.remove('hidden');
-      } else badge.classList.add('hidden');
-    }
-
-    function configurePassword() {
-      const pin = prompt('أدخل رمز PIN الرئيسي للتعديل على كلمة المرور:');
-      if (pin !== MASTER_PIN) {
-        showToast('رمز PIN غير صحيح');
-        return;
+        sBadge.textContent = txt;
+        sBadge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+        sBadge.classList.add('hidden');
       }
-      const newPass = prompt('أدخل كلمة المرور الجديدة (أو اتركها فارغة لإلغاء القفل):');
-      db.settings.passwordHash = newPass ? btoa(newPass) : '';
-      saveDB();
-      showToast(newPass ? 'تم تحديث كلمة المرور' : 'تم إلغاء كلمة المرور');
-    }
-
-    function downloadBackupJSON() {
-      const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `alkoukh-backup-${todayISO()}.json`;
-      a.click();
-    }
-
-    function restoreBackupJSON(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          db = { ...cloneDefault(), ...JSON.parse(reader.result) };
-          saveDB();
-          renderAll();
-          applySettingsUI();
-          showToast('تمت استعادة النسخة الاحتياطية');
-        } catch { showToast('ملف غير صالح'); }
-      };
-      reader.readAsText(file);
     }
 
     function renderAll() {
-      renderSimpleList('income', 'incomeList', 'text-emerald-400');
-      renderSimpleList('miswak', 'miswakList', 'text-amber-400');
-      renderSimpleList('landlords', 'landlordList', 'text-indigo-400');
-      renderSimpleList('diesel', 'dieselList', 'text-orange-400');
-      renderSimpleList('national', 'nationalList', 'text-cyan-400');
-      renderSimpleList('salaries', 'salaryList', 'text-rose-400');
-      renderSimpleList('extra', 'extraList', 'text-purple-400');
-      renderDebts();
+      renderSimpleList('income', 'incomeList', 'text-emerald-400', true);
+      renderSimpleList('miswak', 'miswakList', 'text-amber-400', false);
+      renderSimpleList('diesel', 'dieselList', 'text-orange-400', false);
+      renderSimpleList('national', 'nationalList', 'text-cyan-400', false);
+      updateTopKPIs();
     }
 
-    document.getElementById('incomeForm').onsubmit = (e) => {
-      e.preventDefault();
-      const amount = parseNum(document.getElementById('incAmountIQD').value);
-      const date = document.getElementById('incDate').value;
-      const notes = document.getElementById('incNotes').value.trim();
-      db.income.unshift({ amount, date, notes });
-      saveDB();
-      sendTelegram(`💰 وارد جديد\nالمبلغ: ${fmtIQD(amount)} د.ع\nالتاريخ: ${date}${notes ? '\nملاحظات: ' + notes : ''}`, 'incPhoto');
-      e.target.reset();
-      document.getElementById('incDate').value = todayISO();
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.tab-btn, .tab-btn-mob').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+      document.querySelectorAll('[data-tab-jump]').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tabJump));
+      });
+
+      document.getElementById('confirmCancelBtn').addEventListener('click', () => {
+        pendingDelete = null;
+        const m = document.getElementById('confirmModal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      });
+      document.getElementById('confirmOkBtn').addEventListener('click', () => {
+        if (pendingDelete) {
+          db[pendingDelete.key].splice(pendingDelete.idx, 1);
+          saveDB();
+          renderAll();
+          showToast('تم الحذف');
+        }
+        pendingDelete = null;
+        const m = document.getElementById('confirmModal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      });
+
+      ['incDate', 'misDate', 'dieselDate', 'natDate'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = todayISO();
+      });
+      updateIncomeDayBadge();
+      document.getElementById('incDate').addEventListener('change', updateIncomeDayBadge);
+
+      ['incAmountIQD', 'misAmountIQD', 'dieselAmount', 'natAmount', 'exchangeRateInput'].forEach(bindCommaFormat);
+
+      document.getElementById('incAmountUSD').addEventListener('input', (e) => {
+        const usd = parseNum(e.target.value);
+        document.getElementById('incAmountIQD').value = Math.round((usd / 100) * db.settings.exchangeRate).toLocaleString('en-US');
+      });
+      document.getElementById('misAmountUSD').addEventListener('input', (e) => {
+        const usd = parseNum(e.target.value);
+        document.getElementById('misAmountIQD').value = Math.round((usd / 100) * db.settings.exchangeRate).toLocaleString('en-US');
+      });
+
+      document.getElementById('incomeForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const amount = parseNum(document.getElementById('incAmountIQD').value);
+        const date = document.getElementById('incDate').value;
+        const notes = document.getElementById('incNotes').value.trim();
+        db.income.unshift({ amount, date, notes });
+        saveDB();
+        e.target.reset();
+        document.getElementById('incDate').value = todayISO();
+        updateIncomeDayBadge();
+        renderAll();
+        showToast('تم حفظ الوارد');
+      });
+
+      document.getElementById('miswakForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const amount = parseNum(document.getElementById('misAmountIQD').value);
+        const date = document.getElementById('misDate').value;
+        const notes = document.getElementById('misNotes').value.trim();
+        db.miswak.unshift({ amount, date, notes });
+        saveDB();
+        e.target.reset();
+        document.getElementById('misDate').value = todayISO();
+        renderAll();
+        showToast('تم حفظ المسواك');
+      });
+
+      document.getElementById('dieselForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const amount = parseNum(document.getElementById('dieselAmount').value);
+        const date = document.getElementById('dieselDate').value;
+        const notes = document.getElementById('dieselNotes').value.trim();
+        db.diesel.unshift({ amount, date, notes });
+        saveDB();
+        e.target.reset();
+        document.getElementById('dieselDate').value = todayISO();
+        renderAll();
+        showToast('تم حفظ صرف الكاز');
+      });
+
+      document.getElementById('nationalForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const amount = parseNum(document.getElementById('natAmount').value);
+        const date = document.getElementById('natDate').value;
+        const notes = document.getElementById('natNotes').value.trim();
+        db.national.unshift({ amount, date, notes });
+        saveDB();
+        e.target.reset();
+        document.getElementById('natDate').value = todayISO();
+        renderAll();
+        showToast('تم حفظ صرف الوطنية');
+      });
+
+      document.getElementById('yearsSelectAll').addEventListener('click', () => toggleAllFilter('years', true));
+      document.getElementById('yearsClearAll').addEventListener('click', () => toggleAllFilter('years', false));
+      document.getElementById('monthsSelectAll').addEventListener('click', () => toggleAllFilter('months', true));
+      document.getElementById('monthsClearAll').addEventListener('click', () => toggleAllFilter('months', false));
+      document.getElementById('daysSelectAll').addEventListener('click', () => toggleAllFilter('days', true));
+      document.getElementById('daysClearAll').addEventListener('click', () => toggleAllFilter('days', false));
+      document.getElementById('renderInvBtn').addEventListener('click', renderInventory);
+      document.getElementById('printInvBtn').addEventListener('click', () => window.print());
+      document.getElementById('printRecBtn').addEventListener('click', () => window.print());
+
+      document.getElementById('recSearchInput').addEventListener('input', renderAllRecords);
+      document.getElementById('recCatFilter').addEventListener('change', renderAllRecords);
+
+      document.getElementById('sendInvTgBtn').addEventListener('click', () => {
+        const text = `📊 جرد حسابات الكوخ
+الوارد: ${document.getElementById('kpiIncome').textContent} د.ع
+إجمالي الصرف: ${document.getElementById('kpiExpenses').textContent} د.ع
+الصافي: ${document.getElementById('kpiNet').textContent} د.ع`;
+        sendTelegram(text);
+        showToast('تم إرسال الجرد إلى التليجرام');
+      });
+      document.getElementById('sendRecTgBtn').addEventListener('click', () => {
+        sendTelegram(buildFullReportText());
+        showToast('تم إرسال التقرير الشامل للتليجرام');
+      });
+      document.getElementById('sendFullTgBtn').addEventListener('click', () => {
+        sendTelegram(buildFullReportText());
+        showToast('تم إرسال التقرير الشامل للتليجرام');
+      });
+
+      document.getElementById('dualCurrencyToggle').addEventListener('change', saveSettings);
+      document.getElementById('exchangeRateInput').addEventListener('change', saveSettings);
+      document.getElementById('numeralStyleSelect').addEventListener('change', saveSettings);
+
+      document.getElementById('downloadBackupBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `alkoukh-backup-${todayISO()}.json`;
+        a.click();
+      });
+
+      document.getElementById('restoreBackupInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            db = {
+              income: Array.isArray(parsed.income) ? parsed.income : [],
+              miswak: Array.isArray(parsed.miswak) ? parsed.miswak : [],
+              diesel: Array.isArray(parsed.diesel) ? parsed.diesel : [],
+              national: Array.isArray(parsed.national) ? parsed.national : [],
+              settings: { ...cloneDefault().settings, ...(parsed.settings || {}) }
+            };
+            saveDB();
+            renderAll();
+            applySettingsUI();
+            showToast('تمت استعادة النسخة الاحتياطية');
+          } catch {
+            showToast('ملف غير صالح');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      initFilterGrids();
+      applySettingsUI();
       renderAll();
-      showToast('تم حفظ الوارد وإرساله');
-    };
-
-    document.getElementById('miswakForm').onsubmit = (e) => {
-      e.preventDefault();
-      const amount = parseNum(document.getElementById('misAmountIQD').value);
-      const date = document.getElementById('misDate').value;
-      const notes = document.getElementById('misNotes').value.trim();
-      db.miswak.unshift({ amount, date, notes });
-      saveDB();
-      sendTelegram(`🛒 مسواك جديد\nالمبلغ: ${fmtIQD(amount)} د.ع\nالتاريخ: ${date}${notes ? '\nملاحظات: ' + notes : ''}`, 'misPhoto');
-      e.target.reset();
-      document.getElementById('misDate').value = todayISO();
-      renderAll();
-      showToast('تم حفظ المسواك وإرساله');
-    };
-
-    document.getElementById('landlordForm').onsubmit = (e) => {
-      e.preventDefault();
-      const title = document.getElementById('llName').value.trim();
-      const amount = parseNum(document.getElementById('llAmount').value);
-      const date = document.getElementById('llDate').value;
-      db.landlords.unshift({ title, amount, date, notes: '' });
-      saveDB();
-      sendTelegram(`🏢 تأجير جديد\nالمؤجر: ${title}\nالمبلغ: ${fmtIQD(amount)} د.ع\nالتاريخ: ${date}`, 'llPhoto');
-      e.target.reset();
-      document.getElementById('llDate').value = todayISO();
-      renderAll();
-    };
-
-    document.getElementById('dieselForm').onsubmit = (e) => {
-      e.preventDefault();
-      const amount = parseNum(document.getElementById('dieselAmount').value);
-      const date = document.getElementById('dieselDate').value;
-      const notes = document.getElementById('dieselNotes').value.trim();
-      db.diesel.unshift({ amount, date, notes });
-      saveDB();
-      sendTelegram(`⛽ كاز مولدة\nالمبلغ: ${fmtIQD(amount)} د.ع\nالتاريخ: ${date}${notes ? '\n' + notes : ''}`, 'dieselPhoto');
-      e.target.reset();
-      document.getElementById('dieselDate').value = todayISO();
-      renderAll();
-    };
-
-    document.getElementById('nationalForm').onsubmit = (e) => {
-      e.preventDefault();
-      const amount = parseNum(document.getElementById('natAmount').value);
-      const date = document.getElementById('natDate').value;
-      const notes = document.getElementById('natNotes').value.trim();
-      db.national.unshift({ amount, date, notes });
-      saveDB();
-      sendTelegram(`⚡ مصاريف وطنية\nالمبلغ: ${fmtIQD(amount)} د.ع\nالتاريخ: ${date}${notes ? '\n' + notes : ''}`, 'natPhoto');
-      e.target.reset();
-      document.getElementById('natDate').value = todayISO();
-      renderAll();
-    };
-
-    document.getElementById('salaryForm').onsubmit = (e) => {
-      e.preventDefault();
-      const amount = parseNum(document.getElementById('salAmount').value);
-      const date = document.getElementById('salDate').value;
-      const notes = document.getElementById('salNotes').value.trim();
-      db.salaries.unshift({ title: selectedSalaryPeriod, amount, date, notes });
-      saveDB();
-      sendTelegram(`👥 رواتب الموظفين\nالفترة: ${selectedSalaryPeriod}\nالمبلغ: ${fmtIQD(amount)} د.ع\nالتاريخ: ${date}${notes ? '\n' + notes : ''}`, 'salPhoto');
-      e.target.reset();
-      document.getElementById('salDate').value = todayISO();
-      renderAll();
-    };
-
-    document.getElementById('extraForm').onsubmit = (e) => {
-      e.preventDefault();
-      const amount = parseNum(document.getElementById('extraAmount').value);
-      const date = document.getElementById('extraDate').value;
-      const notes = document.getElementById('extraNotes').value.trim();
-      db.extra.unshift({ amount, date, notes });
-      saveDB();
-      sendTelegram(`📌 مصروف إضافي\nالمبلغ: ${fmtIQD(amount)} د.ع\nالتاريخ: ${date}${notes ? '\n' + notes : ''}`, 'extraPhoto');
-      e.target.reset();
-      document.getElementById('extraDate').value = todayISO();
-      renderAll();
-    };
-
-    document.getElementById('debtForm').onsubmit = (e) => {
-      e.preventDefault();
-      const name = document.getElementById('debtName').value.trim();
-      const amount = parseNum(document.getElementById('debtAmount').value);
-      const due = document.getElementById('debtDue').value;
-      const notes = document.getElementById('debtNotes').value.trim();
-      db.debts.unshift({ name, amount, due, notes, paid: false });
-      saveDB();
-      sendTelegram(`⚠️ دين جديد على المجمع\nالشخص: ${name}\nالمبلغ: ${fmtIQD(amount)} د.ع\nتاريخ التسديد: ${due}${notes ? '\n' + notes : ''}`, 'debtPhoto');
-      e.target.reset();
-      document.getElementById('debtDue').value = todayISO();
-      renderDebts();
-    };
-
-    ['incDate', 'misDate', 'llDate', 'dieselDate', 'natDate', 'salDate', 'extraDate', 'debtDue'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.value = todayISO();
+      checkMidnightBaghdadSend();
+      setInterval(checkMidnightBaghdadSend, 30000);
     });
-    ['incAmountIQD', 'misAmountIQD', 'monthlyRentInput', 'llAmount', 'dieselAmount', 'natAmount', 'salAmount', 'extraAmount', 'debtAmount', 'exchangeRateInput'].forEach(bindCommaFormat);
-
-    document.getElementById('incAmountUSD').addEventListener('input', (e) => {
-      const usd = parseNum(e.target.value);
-      document.getElementById('incAmountIQD').value = Math.round((usd / 100) * db.settings.exchangeRate).toLocaleString('en-US');
-    });
-    document.getElementById('misAmountUSD').addEventListener('input', (e) => {
-      const usd = parseNum(e.target.value);
-      document.getElementById('misAmountIQD').value = Math.round((usd / 100) * db.settings.exchangeRate).toLocaleString('en-US');
-    });
-
-    initFilterGrids();
-    applySettingsUI();
-    renderAll();
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
